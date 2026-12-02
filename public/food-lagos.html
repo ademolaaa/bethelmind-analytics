@@ -5,6 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Lagos Express Food Trays, Small Chops &amp; Corporate Catering</title>
   <meta name="description" content="Hot, fresh Lagos Food Trays, Small Chops Event Packs & Corporate Catering. Build your custom order, 70% deposit locks your kitchen slot, 30% balance on delivery." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Lagos Food Trays & Small Chops | Next-Day Delivery • 70%/30% Pay at Door" />
+  <meta property="og:description" content="Guaranteed Next-Day Lagos Food Trays & 24-48 Hr Event Packs. 70% deposit to cook, 30% balance at your door." />
+  <script>
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+    document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1175608894952827');
+    fbq('track', 'PageView');
+  </script>
   <style>
     :root {
       --bg: #0E0704;
@@ -444,6 +456,13 @@
 
       <button class="btn-submit" onclick="orderFood()">Confirm &amp; Pay 70% Deposit on WhatsApp →</button>
     </div>
+
+    <div class="card" style="margin-top:22px;">
+      <h3 style="margin-bottom:10px;font-size:17px;">Quick Answers (FAQ)</h3>
+      <p style="font-size:13.5px;color:#D6D3D1;margin-bottom:8px;"><strong>1. Why 70% deposit / 30% at door?</strong> Your 70% deposit secures fresh ingredients and your kitchen slot; you inspect the hot sealed tray at your door before clearing the 30% balance.</p>
+      <p style="font-size:13.5px;color:#D6D3D1;margin-bottom:8px;"><strong>2. When do trays deliver?</strong> Solo, Standard &amp; Executive trays deliver Next Day (10 AM–1 PM or 2–5 PM). VIP &amp; Small Chops packs book 24–48 hrs ahead.</p>
+      <p style="font-size:13.5px;color:#D6D3D1;"><strong>3. Is dispatch rider fee included?</strong> 100-Guest Owambe packs include Free Lagos Dispatch; other zones have flat rider rates confirmed on WhatsApp.</p>
+    </div>
   </div>
 
   <div class="sticky-bar">
@@ -871,6 +890,7 @@
         alert("Please add at least 1 tray or package to your order first.");
         return;
       }
+      if (typeof fbq === "function") fbq("track", "Lead", { content_name: "Food_Lagos_Order" });
       var lines = [];
       var total = 0;
       cart.forEach(function (entry) {
