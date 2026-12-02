@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bethelmind Food &amp; Catering Service | 100% Sand-Free Oven-Dried Catfish (Lagos &amp; Diaspora)</title>
+  <title>100% Sand-Free Oven-Dried Catfish | Lagos, Nationwide &amp; Diaspora Delivery</title>
   <meta name="description" content="Hygienically oven-dried, degutted, 100% sand-free Lagos catfish packs. Vacuum-sealed with 30-day shelf life. Same-day Lagos delivery, nationwide & UK/US export ready." />
   <style>
     :root {
@@ -323,16 +323,8 @@
 </head>
 <body>
   <div class="wrap">
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid var(--border);font-size:13px;">
-      <a href="/" style="color:var(--amber-bright);font-weight:800;text-decoration:none;">🐟 Bethelmind Food &amp; Catering Service <span style="color:var(--soft);font-weight:500;">(Subsidiary of Bethelmind Digital Solutions)</span></a>
-      <div style="display:flex;gap:12px;flex-wrap:wrap;">
-        <a href="/" style="color:var(--muted);text-decoration:none;">Home</a>
-        <a href="/food-lagos" style="color:var(--muted);text-decoration:none;">Food Trays &amp; Catering</a>
-        <a href="/software-lagos" style="color:var(--soft);text-decoration:none;">Parent: Digital Solutions</a>
-      </div>
-    </div>
     <div class="top-utility">
-      <div class="trust-bar">SUBSIDIARY OF BETHELMIND DIGITAL SOLUTIONS (CAC 9912717) • 100% SAND-FREE • 70/30 SPLIT</div>
+      <div class="trust-bar">100% SAND-FREE • OVEN-DRIED • 70% DEPOSIT / 30% BALANCE AT DOOR</div>
       <button class="owner-btn" id="ownerToggleBtn" onclick="toggleOwnerMode()">⚙️ Edit Prices &amp; Packs</button>
     </div>
 
@@ -409,17 +401,13 @@
           <strong id="depVal">₦0</strong>
         </div>
         <div>
-          <small>30% On Delivery</small>
+          <small>30% Balance at Door</small>
           <strong id="balVal">₦0</strong>
         </div>
       </div>
 
       <button class="btn-submit" onclick="orderCatfish()">Order Now on WhatsApp (70% Deposit) →</button>
     </div>
-
-    <footer style="margin-top:32px;padding-top:16px;border-top:1px solid var(--border);text-align:center;font-size:12px;color:var(--soft);">
-      © 2026 <strong style="color:#fff;">Bethelmind Food &amp; Catering Service</strong> • A Subsidiary of <strong style="color:var(--amber-bright);">Bethelmind Digital Solutions</strong> (CAC Reg: 9912717) • WhatsApp: 09026138101
-    </footer>
   </div>
 
   <div class="sticky-bar">
@@ -427,7 +415,7 @@
   </div>
 
   <script>
-    var WHATSAPP_NUMBER = "2349026138101";
+    var WHATSAPP_NUMBER = "2348022791227";
     var STORAGE_KEY = "lagos_catfish_menu_v1";
 
     var DEFAULT_DATA = {
@@ -524,7 +512,7 @@
             '<h3>' + escapeHtml(item.title) + '</h3>' +
             '<div class="price-block">' +
               '<div class="price">' + fmtNaira(item.price) + '</div>' +
-              '<div class="deposit-pill">70% Deposit: ' + fmtNaira(dep) + ' • Delivery: ' + fmtNaira(bal) + '</div>' +
+              '<div class="deposit-pill">70% Deposit: ' + fmtNaira(dep) + ' • Balance at Door: ' + fmtNaira(bal) + '</div>' +
             '</div>' +
           '</div>' +
           '<p class="desc">' + escapeHtml(item.desc) + '</p>' +
@@ -718,7 +706,7 @@
       var dep = Math.round(total * 0.7);
       var bal = total - dep;
       var msg =
-        "Hello Bethelmind Food & Catering Service, I want to order 100% Sand-Free Oven-Dried Catfish:\n\n" +
+        "Hello, I want to order 100% Sand-Free Oven-Dried Catfish:\n\n" +
         lines.join("\n") + "\n\n" +
         "• Order Total: " + fmtNaira(total) + "\n" +
         "• 70% Deposit Now: " + fmtNaira(dep) + "\n" +
