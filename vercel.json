@@ -18,6 +18,22 @@
       "destination": "/partner.html"
     },
     {
+      "source": "/software-lagos",
+      "destination": "/software-lagos.html"
+    },
+    {
+      "source": "/food-lagos",
+      "destination": "/food-lagos.html"
+    },
+    {
+      "source": "/catfish-lagos",
+      "destination": "/catfish-lagos.html"
+    },
+    {
+      "source": "/academic-support",
+      "destination": "/academic-support.html"
+    },
+    {
       "source": "/api/(.*)",
       "destination": "/api/index.js"
     },
