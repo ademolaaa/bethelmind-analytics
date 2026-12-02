@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bethelmind Food &amp; Catering Service | Lagos Express Food Trays, Small Chops &amp; Corporate Catering</title>
+  <title>Lagos Express Food Trays, Small Chops &amp; Corporate Catering</title>
   <meta name="description" content="Hot, fresh Lagos Food Trays, Small Chops Event Packs & Corporate Catering. Build your custom order, 70% deposit locks your kitchen slot, 30% balance on delivery." />
   <style>
     :root {
@@ -356,16 +356,8 @@
 </head>
 <body>
   <div class="wrap">
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid var(--border);font-size:13px;">
-      <a href="/" style="color:var(--amber-bright);font-weight:800;text-decoration:none;">🍽️ Bethelmind Food &amp; Catering Service <span style="color:var(--soft);font-weight:500;">(Subsidiary of Bethelmind Digital Solutions)</span></a>
-      <div style="display:flex;gap:12px;flex-wrap:wrap;">
-        <a href="/" style="color:var(--muted);text-decoration:none;">Home</a>
-        <a href="/catfish-lagos" style="color:var(--muted);text-decoration:none;">Oven-Dried Catfish</a>
-        <a href="/software-lagos" style="color:var(--soft);text-decoration:none;">Parent: Digital Solutions</a>
-      </div>
-    </div>
     <div class="top-utility">
-      <div class="trust-bar">SUBSIDIARY OF BETHELMIND DIGITAL SOLUTIONS (CAC 9912717) • SAME-DAY LAGOS DELIVERY</div>
+      <div class="trust-bar">SAME-DAY LAGOS DELIVERY • 70% DEPOSIT TO COOK • 30% ORDER BALANCE AT DOOR</div>
       <button class="owner-btn" id="ownerToggleBtn" onclick="toggleOwnerMode()">⚙️ Edit Menu &amp; Prices</button>
     </div>
 
@@ -378,20 +370,6 @@
         <a class="hero-cta" href="#order-builder">🍲 Build Your Order &amp; See 70/30 Split</a>
       </div>
       <p class="micro">Serving Lekki • VI • Ikoyi • Ikeja • Yaba • Surulere • Ajah</p>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:18px 0 8px;text-align:left;">
-        <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px;font-size:13px;">
-          <strong style="color:var(--amber-bright);display:block;font-size:11px;margin-bottom:3px;">1. BUILD YOUR TRAY</strong>
-          Tap trays, small chops &amp; protein add-ons below.
-        </div>
-        <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px;font-size:13px;">
-          <strong style="color:var(--amber-bright);display:block;font-size:11px;margin-bottom:3px;">2. INSTANT 70/30 SPLIT</strong>
-          Pay 70% deposit to start cooking, 30% on delivery.
-        </div>
-        <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px;font-size:13px;">
-          <strong style="color:var(--amber-bright);display:block;font-size:11px;margin-bottom:3px;">3. SAME-DAY DISPATCH</strong>
-          Confirm directly on WhatsApp (09026138101).
-        </div>
-      </div>
     </div>
 
     <!-- OWNER LIVE EDITOR PANEL -->
@@ -454,17 +432,13 @@
           <strong id="depVal">₦0</strong>
         </div>
         <div>
-          <small>30% On Delivery</small>
+          <small>30% Balance at Door</small>
           <strong id="balVal">₦0</strong>
         </div>
       </div>
 
       <button class="btn-submit" onclick="orderFood()">Confirm &amp; Pay 70% Deposit on WhatsApp →</button>
     </div>
-
-    <footer style="margin-top:32px;padding-top:16px;border-top:1px solid var(--border);text-align:center;font-size:12px;color:var(--soft);">
-      © 2026 <strong style="color:#fff;">Bethelmind Food &amp; Catering Service</strong> • A Subsidiary of <strong style="color:var(--amber-bright);">Bethelmind Digital Solutions</strong> (CAC Reg: 9912717) • WhatsApp: 09026138101
-    </footer>
   </div>
 
   <div class="sticky-bar">
@@ -472,7 +446,7 @@
   </div>
 
   <script>
-    var WHATSAPP_NUMBER = "2349026138101";
+    var WHATSAPP_NUMBER = "2348022791227";
     var STORAGE_KEY = "lagos_food_menu_v1";
 
     var DEFAULT_DATA = {
@@ -644,7 +618,7 @@
             '<h3>' + escapeHtml(item.title) + '</h3>' +
             '<div class="price-block">' +
               '<div class="price">' + fmtNaira(item.price) + '</div>' +
-              '<div class="deposit-pill">70% Deposit: ' + fmtNaira(dep) + ' • Delivery: ' + fmtNaira(bal) + '</div>' +
+              '<div class="deposit-pill">70% Deposit: ' + fmtNaira(dep) + ' • Balance at Door: ' + fmtNaira(bal) + '</div>' +
             '</div>' +
           '</div>' +
           '<p class="desc">' + escapeHtml(item.desc) + '</p>' +
@@ -916,7 +890,7 @@
       var note = document.getElementById("note").value.trim();
 
       var msg =
-        "Hello Bethelmind Food & Catering Service, I want to place a Lagos Food/Catering order:\n\n" +
+        "Hello, I want to place a Lagos Food/Catering order:\n\n" +
         lines.join("\n") + "\n\n" +
         "• Order Total: " + fmtNaira(total) + "\n" +
         "• 70% Deposit to Cook: " + fmtNaira(dep) + "\n" +
