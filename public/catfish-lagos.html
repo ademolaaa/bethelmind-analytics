@@ -734,14 +734,14 @@
       var dep = Math.round(total * 0.7);
       var bal = total - dep;
       var msg =
-        "Hello, I want to order 100% Sand-Free Oven-Dried Catfish:\n\n" +
+        "Hello Bethelmind Food & Catering Service, I want to order 100% Sand-Free Oven-Dried Catfish:\n\n" +
         lines.join("\n") + "\n\n" +
         "• Order Total: " + fmtNaira(total) + "\n" +
         "• 70% Deposit Now: " + fmtNaira(dep) + "\n" +
         "• 30% Balance on Delivery: " + fmtNaira(bal) + "\n" +
         "• Location: " + document.getElementById("zone").value + "\n" +
         "• Spice/Cut: " + document.getElementById("spice").value;
-      window.open("https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(msg), "_blank");
+      window.open("https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(msg), "_blank", "noopener,noreferrer");
     }
 
     function escapeHtml(s) {

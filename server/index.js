@@ -1,16 +1,30 @@
 const express = require('express');
+const crypto = require('crypto');
 const cors = require('cors');
 const { scrapeJiji } = require('./jijiScraper');
 const WhatsAppBot = require('./whatsappBot');
 
-
 const app = express();
+app.disable('x-powered-by');
 const port = process.env.PORT || 3001;
 
 // Initialize WhatsApp Bot
 let whatsappBot = null;
 
-app.use(cors());
+const ALLOWED_ORIGINS = new Set([
+  'https://www.bethelmindanalytics.com',
+  'https://bethelmindanalytics.com'
+]);
+
+app.use(cors({
+  origin(origin, cb) {
+    if (!origin) return cb(null, true);
+    if (ALLOWED_ORIGINS.has(origin) || /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin)) {
+      return cb(null, true);
+    }
+    return cb(new Error('Not allowed by CORS'));
+  }
+}));
 app.use(express.json({ limit: '64kb' }));
 app.use((req, res, next) => {
   res.setHeader('X-Content-Type-Options', 'nosniff');
@@ -18,6 +32,24 @@ app.use((req, res, next) => {
   res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
   next();
 });
+
+function requireAdminAuth(req, res, next) {
+  const configured = process.env.ADMIN_API_KEY;
+  if (!configured) {
+    return res.status(503).json({ error: 'Admin endpoint disabled: ADMIN_API_KEY not configured.' });
+  }
+  const provided = String(req.headers['x-admin-key'] || req.headers.authorization?.replace(/^Bearer\s+/i, '') || '');
+  const a = Buffer.from(configured);
+  const b = Buffer.from(provided);
+  if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) {
+    return res.status(401).json({ error: 'Unauthorized' });
+  }
+  return next();
+}
+
+app.use('/whatsapp', requireAdminAuth);
+app.use('/scrape', requireAdminAuth);
+app.use(['/api/report', '/api/sync-lead', '/api/sync-campaign', '/api/sync-market'], requireAdminAuth);
 
 const SOFTWARE_PACKAGES = {
   'starter-turnkey': {
@@ -271,14 +303,19 @@ app.post('/whatsapp/leads', (req, res) => {
   }
 });
 
-// Update lead
+// Update lead (allowlisted fields only to prevent mass assignment)
 app.put('/whatsapp/leads/:id', (req, res) => {
   if (!whatsappBot) {
     return res.status(400).json({ error: 'WhatsApp bot is not running' });
   }
   
   const { id } = req.params;
-  const updates = req.body;
+  const body = req.body || {};
+  const updates = {};
+  if (typeof body.name === 'string') updates.name = sanitizeText(body.name, 100);
+  if (typeof body.phone === 'string') updates.phone = sanitizeText(body.phone, 24);
+  if (typeof body.stage === 'string') updates.stage = sanitizeText(body.stage, 40);
+  if (Array.isArray(body.responses)) updates.responses = body.responses.slice(0, 50);
   
   try {
     const updated = whatsappBot.updateLead(id, updates);

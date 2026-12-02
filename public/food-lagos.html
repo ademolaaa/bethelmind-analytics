@@ -923,7 +923,7 @@
       var note = document.getElementById("note").value.trim();
 
       var msg =
-        "Hello, I want to place a Lagos Food/Catering order:\n\n" +
+        "Hello Bethelmind Food & Catering Service, I want to place a Lagos Food/Catering order:\n\n" +
         lines.join("\n") + "\n\n" +
         "• Order Total: " + fmtNaira(total) + "\n" +
         "• 70% Deposit to Cook: " + fmtNaira(dep) + "\n" +
@@ -932,7 +932,7 @@
         "• Needed By: " + when +
         (note ? "\n• Note: " + note : "");
 
-      window.open("https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(msg), "_blank");
+      window.open("https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(msg), "_blank", "noopener,noreferrer");
     }
 
     function escapeHtml(str) {
