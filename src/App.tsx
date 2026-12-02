@@ -25,7 +25,8 @@ const BlogIndex = lazy(() => import("@/pages/BlogIndex"));
 const BlogPost = lazy(() => import("@/pages/BlogPost"));
 const CampaignLanding = lazy(() => import("@/pages/CampaignLanding"));
 
-const AffiliatesPage = lazy(() => import("@/pages/AffiliatesPage"));\nexport default function App() {
+const AffiliatesPage = lazy(() => import("@/pages/AffiliatesPage"));
+export default function App() {
   return (
     <ContentProvider>
       <Router>
@@ -33,7 +34,8 @@ const AffiliatesPage = lazy(() => import("@/pages/AffiliatesPage"));\nexport def
         <TrackingBootstrap />
         <MetaPixelPageView />
         <FunnelTracker />
-        <Routes>\n          <Route path="/affiliates" element={
+        <Routes>
+          <Route path="/affiliates" element={
             <Suspense fallback={<div className="min-h-screen flex items-center justify-center bg-black"><div className="animate-spin rounded-full h-10 w-10 border-t-2 border-b-2 border-emerald-500" /></div>}>
               <AffiliatesPage />
             </Suspense>
@@ -42,7 +44,8 @@ const AffiliatesPage = lazy(() => import("@/pages/AffiliatesPage"));\nexport def
             <Suspense fallback={<div className="min-h-screen flex items-center justify-center bg-black"><div className="animate-spin rounded-full h-10 w-10 border-t-2 border-b-2 border-emerald-500" /></div>}>
               <AffiliatesPage />
             </Suspense>
-          } />\n
+          } />
+
           <Route path="/admin" element={
             <Suspense fallback={<div className="min-h-screen flex items-center justify-center bg-luxury-champagne"><div className="animate-spin rounded-full h-10 w-10 border-t-2 border-b-2 border-luxury-gold" /></div>}>
               <Admin />
