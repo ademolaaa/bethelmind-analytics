@@ -5,6 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Lagos 24/7 WhatsApp & POS Inventory Automation | Bethelmind Analytics</title>
   <meta name="description" content="Stop losing night & weekend WhatsApp orders in Lagos. Get a 24/7 AI WhatsApp Quoting Bot, POS Inventory Sync & Paystack/Moniepoint Checkout in 48 hours. ₦0 Upfront Preview." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Lagos 24/7 WhatsApp & POS Automation | ₦0 Upfront Preview" />
+  <meta property="og:description" content="Tired of ₦200k/yr software quotes? See your 24/7 WhatsApp & POS bot working in 48 hours with ₦0 upfront before you pay." />
+  <script>
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+    document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1175608894952827');
+    fbq('track', 'PageView');
+  </script>
   <style>
     :root {
       --bg: #070B14;
@@ -134,9 +146,9 @@
   <div class="wrap">
     <div class="trust-bar">₦0 UPFRONT PREVIEW • 48-HOUR LAGOS HANDOVER • PAYSTACK &amp; MONIEPOINT READY</div>
 
-    <h1>Stop Losing <span class="highlight">Night &amp; Weekend WhatsApp Orders</span> in Lagos</h1>
+    <h1>Tired of ₦200k/Yr Quotes? Automate <span class="highlight">WhatsApp Orders &amp; POS Stock</span> for ₦0 Upfront</h1>
     <p class="sub">
-      Lagos buyers want instant replies and instant transfer/Paystack links. We build your <strong>24/7 AI WhatsApp Quoting &amp; Order Bot</strong> + <strong>POS/Inventory Sync</strong> so you close sales while you sleep.
+      Lagos buyers want instant replies and instant transfer/Paystack links. We build your <strong>24/7 AI WhatsApp Quoting &amp; Order Bot</strong> + <strong>POS/Inventory Sync</strong> in 48 hours—see it working before you pay a kobo.
     </p>
 
     <a class="hero-cta" href="https://wa.me/2348022791227?text=Hello%20Bethelmind%2C%20I%20want%20the%20%E2%82%A60%20Upfront%20Preview%20for%20WhatsApp%20%26%20POS%20Automation." target="_blank" rel="noopener">
@@ -195,6 +207,13 @@
 
       <button class="btn-submit" onclick="sendWhatsApp()">Send Request on WhatsApp →</button>
     </div>
+
+    <div class="card" style="margin-top:24px;">
+      <h3 style="margin-bottom:10px;font-size:17px;">Quick Answers (FAQ)</h3>
+      <p style="font-size:13.5px;color:#CBD5E1;margin-bottom:8px;"><strong>1. Is the preview really ₦0 upfront?</strong> Yes—we build a working demo for your business first. You only pay the 50% milestone once you test it.</p>
+      <p style="font-size:13.5px;color:#CBD5E1;margin-bottom:8px;"><strong>2. Does it work with Moniepoint &amp; Paystack?</strong> Yes, it sends payment links and logs confirmations automatically.</p>
+      <p style="font-size:13.5px;color:#CBD5E1;"><strong>3. How long does setup take?</strong> 48 hours from preview approval.</p>
+    </div>
   </div>
 
   <div class="sticky-bar">
@@ -204,10 +223,18 @@
   </div>
 
   <script>
+    function trackWaLead(label) {
+      if (typeof fbq === "function") fbq("track", "Lead", { content_name: label || "Software_Lagos_WhatsApp" });
+    }
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest("a[href*='wa.me']");
+      if (a) trackWaLead("Software_Lagos_WhatsApp");
+    });
     function sendWhatsApp() {
       var pkg = document.getElementById('pkg').value;
       var area = document.getElementById('area').value;
       var biz = document.getElementById('biz').value.trim() || 'My Business';
+      trackWaLead(pkg);
       var msg = "Hello Bethelmind, I want a ₦0 Upfront Preview.\nPackage: " + pkg + "\nLocation: " + area + "\nBusiness: " + biz;
       window.open("https://wa.me/2348022791227?text=" + encodeURIComponent(msg), "_blank");
     }
