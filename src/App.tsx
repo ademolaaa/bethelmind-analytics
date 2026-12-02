@@ -46,6 +46,11 @@ export default function App() {
             </Suspense>
           } />
 
+          <Route path="/" element={
+            <Suspense fallback={<div className="min-h-screen flex items-center justify-center bg-[#070B14]"><div className="animate-spin rounded-full h-10 w-10 border-t-2 border-b-2 border-emerald-500" /></div>}>
+              <Home />
+            </Suspense>
+          } />
           <Route path="/admin" element={
             <Suspense fallback={<div className="min-h-screen flex items-center justify-center bg-luxury-champagne"><div className="animate-spin rounded-full h-10 w-10 border-t-2 border-b-2 border-luxury-gold" /></div>}>
               <Admin />
@@ -59,11 +64,6 @@ export default function App() {
           <Route path="*" element={
             <Layout>
               <Routes>
-                <Route path="/" element={
-                  <Suspense fallback={<div className="min-h-[50vh] flex items-center justify-center bg-luxury-champagne"><div className="animate-spin rounded-full h-10 w-10 border-t-2 border-b-2 border-luxury-gold" /></div>}>
-                    <Home />
-                  </Suspense>
-                } />
                 <Route path="/pricing" element={
                   <Suspense fallback={<div className="min-h-[40vh] flex items-center justify-center bg-luxury-champagne"><div className="animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-luxury-gold" /></div>}>
                     <Pricing />
