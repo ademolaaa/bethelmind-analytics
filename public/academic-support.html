@@ -5,6 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Nigeria & Lagos Academic Project Support | Turnitin Check & SPSS Analysis</title>
   <meta name="description" content="1-Hour Turnitin & AI Similarity Check (₦5,000), Chapter 4 SPSS/Python Data Analysis, and Final-Year / MSc Project Mentoring across UNILAG, LASU, OAU, UI & NOUN." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="1-Hour Non-Repository Turnitin Check (₦5k) & Chapter 4 SPSS Analysis" />
+  <meta property="og:description" content="Verify your thesis similarity & AI score privately without storing it in Turnitin's database. 48-Hour SPSS Chapter 4 analysis across Nigeria." />
+  <script>
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+    document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1175608894952827');
+    fbq('track', 'PageView');
+  </script>
   <style>
     :root {
       --bg: #070D19;
@@ -134,9 +146,9 @@
   <div class="wrap">
     <div class="trust-bar">1-HOUR TURNITIN TRIPWIRE • VERIFIED SPSS CHAPTER 4 • UNILAG, LASU, OAU, UI &amp; NOUN</div>
 
-    <h1>Clear Your <span class="highlight">Chapter 4 SPSS Analysis &amp; Turnitin Check</span> Without Supervisor Rejection</h1>
+    <h1>Don't Risk Supervisor Rejection — Pass <span class="highlight">Turnitin &amp; Chapter 4 SPSS</span> Privately</h1>
     <p class="sub">
-      Stuck on questionnaires, regression tables, or university AI/plagiarism checks? Get fast, confidential academic research mentoring and statistical analysis delivered straight to your WhatsApp &amp; email.
+      Never upload your thesis to random sites that store it in Turnitin's database. Get a <strong>1-hour non-repository Turnitin + AI Check (₦5,000)</strong> or complete 48-hour SPSS Chapter 4 analysis delivered to your WhatsApp.
     </p>
 
     <a class="hero-cta" href="https://wa.me/2348022791227?text=Hello%20Bethelmind%20Academic%20Desk%2C%20I%20need%20urgent%20project%20%2F%20SPSS%20%2F%20Turnitin%20support." target="_blank" rel="noopener">
@@ -198,6 +210,13 @@
 
       <button class="btn-submit" onclick="sendAcademic()">Get Instant Quote on WhatsApp →</button>
     </div>
+
+    <div class="card" style="margin-top:24px;">
+      <h3 style="margin-bottom:10px;font-size:17px;">Quick Answers (FAQ)</h3>
+      <p style="font-size:13.5px;color:#CBD5E1;margin-bottom:8px;"><strong>1. Will Turnitin store my thesis in its database?</strong> Never. We strictly use a non-repository account so your school's final check stays clean.</p>
+      <p style="font-size:13.5px;color:#CBD5E1;margin-bottom:8px;"><strong>2. How fast is the ₦5,000 Turnitin + AI check?</strong> Delivered to your WhatsApp/email within 1 hour.</p>
+      <p style="font-size:13.5px;color:#CBD5E1;"><strong>3. Do you handle defense prep for SPSS Chapter 4?</strong> Yes—every analysis includes plain-English interpretation so you can defend every table confidently.</p>
+    </div>
   </div>
 
   <div class="sticky-bar">
@@ -207,10 +226,18 @@
   </div>
 
   <script>
+    function trackAcademicLead(label) {
+      if (typeof fbq === "function") fbq("track", "Lead", { content_name: label || "Academic_Support_WhatsApp" });
+    }
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest("a[href*='wa.me']");
+      if (a) trackAcademicLead("Academic_Support_WhatsApp");
+    });
     function sendAcademic() {
       var svc = document.getElementById('svc').value;
       var lvl = document.getElementById('lvl').value.trim() || 'Not specified';
       var due = document.getElementById('due').value.trim() || 'Urgent';
+      trackAcademicLead(svc);
       var msg = "Hello Bethelmind Academic Desk, I need project support.\nService: " + svc + "\nLevel/School: " + lvl + "\nDeadline: " + due;
       window.open("https://wa.me/2348022791227?text=" + encodeURIComponent(msg), "_blank");
     }
