@@ -5,6 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>100% Sand-Free Oven-Dried Catfish | Lagos, Nationwide &amp; Diaspora Delivery</title>
   <meta name="description" content="Hygienically oven-dried, degutted, 100% sand-free Lagos catfish packs. Vacuum-sealed with 30-day shelf life. Same-day Lagos delivery, nationwide & UK/US export ready." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="100% Sand-Free Oven-Dried Catfish | 12 PM Same-Day Lagos Cutoff" />
+  <meta property="og:description" content="Zero sand, zero bitter smoke, 30+ day shelf life. Order before 12 PM for Same-Day Lagos delivery. 70% deposit / 30% balance at door." />
+  <script>
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+    document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1175608894952827');
+    fbq('track', 'PageView');
+  </script>
   <style>
     :root {
       --bg: #080E12;
@@ -408,6 +420,13 @@
 
       <button class="btn-submit" onclick="orderCatfish()">Order Now on WhatsApp (70% Deposit) →</button>
     </div>
+
+    <div class="card" style="margin-top:22px;">
+      <h3 style="margin-bottom:10px;font-size:17px;">Quick Answers (FAQ)</h3>
+      <p style="font-size:13.5px;color:#CBD5E1;margin-bottom:8px;"><strong>1. Is it really 100% sand-free?</strong> Yes—every fish is degutted, triple-washed with salt &amp; lemon, and dried in a closed hygienic oven (never roadside smoke).</p>
+      <p style="font-size:13.5px;color:#CBD5E1;margin-bottom:8px;"><strong>2. How long does it stay fresh?</strong> Vacuum-sealed packs stay fresh for 30+ days at room temperature (longer in a freezer).</p>
+      <p style="font-size:13.5px;color:#CBD5E1;"><strong>3. How fast is delivery?</strong> Order before 12:00 PM for Same-Day Lagos delivery (3–6 PM). Orders after 12 PM ship next morning.</p>
+    </div>
   </div>
 
   <div class="sticky-bar">
@@ -687,6 +706,7 @@
 
     function orderCatfish() {
       if (cart.length === 0) { alert("Please add at least 1 Catfish pack first."); return; }
+      if (typeof fbq === "function") fbq("track", "Lead", { content_name: "Catfish_Lagos_Order" });
       var lines = [];
       var total = 0;
       cart.forEach(function (e) {
