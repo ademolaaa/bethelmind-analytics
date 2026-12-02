@@ -357,19 +357,19 @@
 <body>
   <div class="wrap">
     <div class="top-utility">
-      <div class="trust-bar">SAME-DAY LAGOS DELIVERY • 70% DEPOSIT TO COOK • 30% ORDER BALANCE AT DOOR</div>
+      <div class="trust-bar">NEXT-DAY LAGOS DELIVERY (TRAYS) • 24–48 HR BOOK AHEAD (EVENTS) • 70% DEPOSIT / 30% AT DOOR</div>
       <button class="owner-btn" id="ownerToggleBtn" onclick="toggleOwnerMode()">⚙️ Edit Menu &amp; Prices</button>
     </div>
 
     <div class="hero">
       <h1>Hot, Fresh <span class="highlight">Lagos Food Trays, Small Chops</span> &amp; Corporate Catering</h1>
       <p class="sub">
-        Add your favorite trays, small chops, and extra protein add-ons below. Lock your kitchen slot with a <strong>70% deposit</strong> and pay the <strong>30% balance on delivery</strong>.
+        Freshly cooked to order—never stale leftovers. <strong>Standard, Solo &amp; Executive Trays</strong> deliver <strong>Next Day</strong> across Lagos, while <strong>VIP &amp; Event Packs</strong> book <strong>24–48 hrs ahead</strong>. Lock your slot with a 70% deposit and pay the 30% balance at your door.
       </p>
       <div class="hero-actions">
-        <a class="hero-cta" href="#order-builder">🍲 Build Your Order &amp; See 70/30 Split</a>
+        <a class="hero-cta" href="#order-builder">🍲 Book Your Next-Day / Event Slot Now</a>
       </div>
-      <p class="micro">Serving Lekki • VI • Ikoyi • Ikeja • Yaba • Surulere • Ajah</p>
+      <p class="micro">Next-Day Trays (10 AM–5 PM) • Book 48+ Hrs Ahead for Priority Morning Delivery • Lekki, VI, Ikoyi, Ikeja &amp; Surulere</p>
     </div>
 
     <!-- OWNER LIVE EDITOR PANEL -->
@@ -416,8 +416,13 @@
         <option value="Ajah / Sangotedo">Ajah / Sangotedo</option>
       </select>
 
-      <label class="fld" for="when">When Do You Need Delivery?</label>
-      <input class="inp" id="when" type="text" placeholder="e.g., Today 4:00 PM / This Saturday 1:00 PM" />
+      <label class="fld" for="when">Preferred Delivery Window</label>
+      <select class="inp" id="when">
+        <option value="Next-Day Morning (10:00 AM - 1:00 PM)">Next-Day Morning (10:00 AM – 1:00 PM) — Trays</option>
+        <option value="Next-Day Afternoon (2:00 PM - 5:00 PM)">Next-Day Afternoon (2:00 PM – 5:00 PM) — Trays</option>
+        <option value="48-Hr Book Ahead (Priority Morning Slot)">48-Hr Book Ahead (Priority Morning Slot + Bonus)</option>
+        <option value="This Weekend (Saturday / Sunday)">This Weekend (Saturday / Sunday Event)</option>
+      </select>
 
       <label class="fld" for="note">Special Note / Spice Preference (Optional)</label>
       <input class="inp" id="note" type="text" placeholder="e.g., Mild pepper, extra fork packs, call on arrival" />
@@ -459,24 +464,24 @@
           feeds: "Feeds 2–3 People",
           title: "Solo / Couple Starter Tray",
           price: 28000,
-          desc: "Ideal for weekend treats, date nights, or testing our kitchen quality for the first time.",
-          bullets: ["Party Smokey Jollof + Fried Rice", "4 pcs Peppered Chicken/Turkey + Plantain + Coleslaw + 2 Cold Drinks"]
+          desc: "Next-day Lagos delivery. Ideal for weekend treats, date nights, or testing our kitchen quality.",
+          bullets: ["Party Smokey Jollof + Fried Rice", "4 pcs Peppered Chicken/Turkey + Plantain + Coleslaw + 2 Cold Drinks", "Freshly cooked for Next-Day Lagos Delivery"]
         },
         {
           id: "tray-exec",
           category: "trays",
-          tag: "⭐ Most Ordered • Best Value",
+          tag: "⭐ Most Ordered • Next-Day Delivery",
           featured: true,
           feeds: "Feeds 5–6 People (~₦8,300/head)",
           title: "Executive Family Tray",
           price: 50000,
-          desc: "Our #1 Lagos weekend & birthday gifting tray—generous portions loaded with protein.",
+          desc: "Our #1 Lagos weekend & birthday gifting tray—freshly cooked for Next-Day Lagos Delivery.",
           bullets: ["Smokey Party Jollof + Coconut / Fried Rice", "Peppered Turkey + Spicy Asun + Gizdodo + Sweet Plantain + Moin-Moin"]
         },
         {
           id: "tray-vip",
           category: "trays",
-          tag: "VIP Celebration",
+          tag: "VIP Celebration • 24–48 Hr Book Ahead",
           featured: false,
           feeds: "Feeds 10–12 People",
           title: "VIP Celebration Mega Tray",
