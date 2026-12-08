@@ -1,404 +1,314 @@
-import { Link } from "react-router-dom";
-import { ArrowRight, BarChart3, ChevronDown, Globe, ShieldCheck, Sparkles, Smartphone, Zap, Play } from "lucide-react";
-import { useContent } from "@/context/useContent";
+import { useEffect, useState } from "react";
+import { Link, useLocation } from "react-router-dom";
+import { motion } from "framer-motion";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  CheckCircle2,
+  Chrome,
+  Cpu,
+  Globe2,
+  Layers,
+  ShieldCheck,
+  Sparkles,
+  Terminal,
+  Zap,
+} from "lucide-react";
 import Seo from "@/components/Seo";
-import WhatsAppCTA from "@/components/WhatsAppCTA";
-import LuxBentoCard from "@/components/luxury/LuxBentoCard";
-import GlassContainer from "@/components/luxury/GlassContainer";
-import RichText from "@/components/RichText";
-import { resolveCmsIcon } from "@/lib/iconMap";
-import { solutions, featuredSolutions } from "@/data/solutions";
-import React from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
-import { cn } from "@/lib/utils";
-
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.15,
-      delayChildren: 0.3
-    }
-  }
-};
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 30 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.8,
-      ease: [0.22, 1, 0.36, 1]
-    }
-  }
-};
+import ProductApiMatrix, { MatrixFilter } from "@/components/ProductApiMatrix";
+import registry from "@/data/consolidated_products_registry.json";
+import { crossSectorPillars, STORE_LINKS } from "@/data/productsCatalog";
+import { useContent } from "@/context/useContent";
 
 export default function Home() {
-  const { content, isLoading, cmsMeta, cmsSolutions } = useContent();
-  const { scrollY } = useScroll();
-  
-  const y1 = useTransform(scrollY, [0, 1000], [0, 200]);
-  const y2 = useTransform(scrollY, [0, 1000], [0, -150]);
+  const { cmsMeta } = useContent();
+  const location = useLocation();
+  const [matrixTab, setMatrixTab] = useState<MatrixFilter>("all");
 
-  if (isLoading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-primary-navy">
-        <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-accent-gold" />
-      </div>
-    );
-  }
+  useEffect(() => {
+    const params = new URLSearchParams(location.search);
+    const tabParam = params.get("tab") as MatrixFilter | null;
+    if (
+      tabParam &&
+      ["all", "extensions", "apis", "vaults", "consulting"].includes(tabParam)
+    ) {
+      setMatrixTab(tabParam);
+    }
 
-  const featured =
-    Array.isArray(cmsSolutions) && cmsSolutions.length > 0
-      ? (cmsSolutions
-          .filter((s) => s && typeof s === "object")
-          .map((s) => {
-            const anyS = s as Record<string, unknown>;
-            const iconName = typeof anyS.iconName === "string" ? anyS.iconName : undefined;
-            return { ...(anyS as unknown as typeof solutions[number]), icon: resolveCmsIcon(iconName) };
-          })
-          .filter((s) => (s as unknown as Record<string, unknown>).featured === true)
-          .slice(0, 6) as unknown as typeof featuredSolutions)
-      : featuredSolutions;
+    const handleTabEvent = (e: Event) => {
+      const customEvent = e as CustomEvent<MatrixFilter>;
+      if (customEvent.detail) {
+        setMatrixTab(customEvent.detail);
+      }
+    };
+    window.addEventListener("bethelmind:select-matrix-tab", handleTabEvent);
+    return () => {
+      window.removeEventListener("bethelmind:select-matrix-tab", handleTabEvent);
+    };
+  }, [location.search]);
+
+  const jumpToMatrix = (tab: MatrixFilter) => {
+    setMatrixTab(tab);
+    const el = document.getElementById("products-matrix");
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth" });
+    }
+  };
 
   return (
-    <div className="bg-primary-navy text-foreground selection:bg-primary/30 selection:text-white overflow-hidden mesh-gradient">
+    <div className="bg-[#030712] text-slate-50 selection:bg-[#F59E0B]/30 selection:text-white overflow-x-hidden">
       <Seo
-        title={cmsMeta["/"]?.title ?? "Bethelmind Analytics | Premium Digital Solutions"}
+        title={
+          cmsMeta["/"]?.title ??
+          "Bethelmind Digital Solutions | Chrome Extensions, AI/RAG APIs & B2B Automation"
+        }
         description={
           cmsMeta["/"]?.description ??
-          "Elevating Nigerian businesses with world-class websites, automation, and data systems."
+          "Cross-sector engineering studio building Chrome Extensions, AI/RAG Developer APIs on Zyla, B2B Lead Intelligence, Autonomous Browser Workflows, and Enterprise ESG/CleanTech Data Systems."
         }
         canonicalPath="/"
       />
 
-      {/* Hero Section */}
-      <section className="relative min-h-screen flex items-center justify-center px-4 pro-section overflow-hidden">
-        {/* Background Depth Orbs & Noise */}
-        <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
-          <motion.div 
-            style={{ y: y1 }}
-            animate={{ 
-              scale: [1, 1.2, 1],
-              opacity: [0.3, 0.5, 0.3],
+      {/* HERO SECTION */}
+      <section className="relative pt-32 pb-20 sm:pt-40 sm:pb-28 px-4 sm:px-6 lg:px-8 overflow-hidden">
+        {/* Background Glows & Grid */}
+        <div className="absolute inset-0 pointer-events-none">
+          <div className="absolute -top-24 left-1/4 w-[520px] h-[520px] bg-[#00F2FE]/10 rounded-full blur-[160px]" />
+          <div className="absolute top-20 right-1/5 w-[480px] h-[480px] bg-[#F59E0B]/10 rounded-full blur-[160px]" />
+          <div
+            className="absolute inset-0 opacity-[0.04]"
+            style={{
+              backgroundImage:
+                "linear-gradient(to right, rgba(255,255,255,0.15) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.15) 1px, transparent 1px)",
+              backgroundSize: "56px 56px",
             }}
-            transition={{ duration: 15, repeat: Infinity, ease: "easeInOut" }}
-            className="absolute top-1/4 -left-20 w-[60%] h-[60%] bg-primary/20 rounded-full blur-[160px]" 
           />
-          <motion.div 
-            style={{ y: y2 }}
-            animate={{ 
-              scale: [1, 1.3, 1],
-              opacity: [0.2, 0.4, 0.2],
-            }}
-            transition={{ duration: 18, repeat: Infinity, ease: "easeInOut", delay: 2 }}
-            className="absolute bottom-1/4 -right-20 w-[60%] h-[60%] bg-accent/20 rounded-full blur-[160px]" 
-          />
-          <div className="absolute inset-0 opacity-[0.03] mix-blend-overlay bg-[url('https://grainy-gradients.vercel.app/noise.svg')]" />
         </div>
 
-        <motion.div 
-          variants={containerVariants}
-          initial="hidden"
-          animate="visible"
-          className="relative z-10 max-w-6xl mx-auto text-center"
-        >
-          <motion.div variants={itemVariants} className="lux-badge mb-8 mx-auto">
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>{content.socialProof.text}</span>
-          </motion.div>
+        <div className="relative z-10 max-w-7xl mx-auto">
+          <div className="max-w-4xl mx-auto text-center">
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.4 }}
+              className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#0A0F1D]/90 border border-white/[0.1] text-xs font-mono uppercase tracking-[0.2em] text-[#00F2FE] mb-8 shadow-lg"
+            >
+              <Sparkles className="w-3.5 h-3.5 text-[#F59E0B]" />
+              <span>Bethelmind Digital Solutions • Global & Lagos Studio</span>
+            </motion.div>
 
-          <motion.h1 
-            variants={itemVariants}
-            className="text-5xl sm:text-7xl lg:text-8xl font-bold tracking-tighter leading-[1] mb-8"
-          >
-            {content.hero.headlineStart} <br className="hidden sm:block" />
-            <span className="text-gradient-gold">{content.hero.headlineEnd}</span>
-          </motion.h1>
+            <motion.h1
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.08 }}
+              className="text-4xl sm:text-6xl lg:text-7xl font-display font-bold tracking-tight leading-[1.06] text-slate-50 mb-7"
+            >
+              Cross-Sector Chrome Extensions,{" "}
+              <span className="bg-gradient-to-r from-[#F59E0B] via-[#FDE68A] to-[#F59E0B] bg-clip-text text-transparent">
+                AI/RAG APIs
+              </span>{" "}
+              & B2B Automation Systems.
+            </motion.h1>
 
-          <motion.div variants={itemVariants} className="mt-6 max-w-2xl mx-auto">
-            <RichText 
-              html={content.hero.subheadline} 
-              className="text-xl sm:text-2xl text-foreground/70 font-light leading-relaxed tracking-tight text-pretty" 
-            />
-          </motion.div>
+            <motion.p
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.16 }}
+              className="text-lg sm:text-xl text-slate-300/90 max-w-3xl mx-auto leading-relaxed font-normal mb-10"
+            >
+              Built by{" "}
+              <strong className="text-white font-semibold">
+                Bethelmind Digital Solutions
+              </strong>{" "}
+              — verify B2B leads in 1 click, convert live URLs to clean LLM
+              Markdown, audit SSL/SEO, and deploy autonomous workflows.
+            </motion.p>
 
-          <motion.div variants={itemVariants} className="mt-12 flex flex-col sm:flex-row items-center justify-center gap-6">
-            <WhatsAppCTA source="home_hero_new">
-              <button className="lux-button lux-button-primary group px-10">
-                Start Transformation
-                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-              </button>
-            </WhatsAppCTA>
-            <Link to="/booking">
-              <button className="lux-button lux-button-secondary px-10 group">
-                <Play className="w-4 h-4 fill-current mr-1 transition-transform group-hover:scale-110" />
-                Apply for Strategy Session
-              </button>
-            </Link>
-          </motion.div>
-          
-          {/* Hero UI Preview */}
-          <motion.div variants={itemVariants} className="mt-24 relative max-w-5xl mx-auto">
-            <div className="relative aspect-[16/9] rounded-[2.5rem] overflow-hidden lux-border-gradient shadow-2xl">
-              <div className="absolute inset-0 bg-gradient-to-t from-primary-navy via-transparent to-transparent z-10" />
-              <img 
-                src="/images/lux-hero.svg" 
-                alt="Elite Dashboard Preview" 
-                className="w-full h-full object-cover opacity-60 scale-105" 
-              />
-              
-              <motion.div 
-                animate={{ y: [0, -10, 0] }}
-                transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-                className="absolute top-10 right-10 z-20 glass p-5 rounded-2xl hidden md:block"
+            {/* Dual CTAs */}
+            <motion.div
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.24 }}
+              className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12"
+            >
+              <a
+                href={registry.b2b_lead_verifier.chrome_web_store_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-2xl bg-[#F59E0B] hover:bg-[#fbbf24] text-slate-950 font-bold text-sm sm:text-base transition-all shadow-[0_0_32px_rgba(245,158,11,0.35)]"
               >
-                 <div className="flex items-center gap-3 mb-3">
-                   <div className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
-                   <span className="text-[10px] font-bold uppercase tracking-widest text-foreground/60">Live Analytics</span>
-                 </div>
-                 <div className="text-2xl font-bold text-gradient-gold">₦2.4M</div>
-              </motion.div>
+                <Chrome className="w-5 h-5" />
+                <span>Try B2B Lead Verifier</span>
+                <ArrowUpRight className="w-4 h-4" />
+              </a>
 
-              <motion.div 
-                animate={{ y: [0, 10, 0] }}
-                transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-                className="absolute bottom-10 left-10 z-20 glass p-5 rounded-2xl hidden md:block"
+              <button
+                onClick={() => jumpToMatrix("apis")}
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-2xl bg-[#0A0F1D]/90 hover:bg-white/[0.08] border border-[#00F2FE]/30 text-slate-50 font-semibold text-sm sm:text-base transition-all backdrop-blur-xl"
               >
-                 <div className="flex items-center gap-3 mb-1">
-                   <div className="h-8 w-8 rounded-full bg-primary/20 flex items-center justify-center text-primary">
-                     <Zap className="w-4 h-4 fill-current" />
-                   </div>
-                   <div>
-                     <div className="text-xs font-bold uppercase">System Speed</div>
-                     <div className="text-[10px] text-foreground/60">99.8th Percentile</div>
-                   </div>
-                 </div>
-              </motion.div>
+                <Cpu className="w-5 h-5 text-[#00F2FE]" />
+                <span>Explore 5 Live Zyla APIs</span>
+                <ArrowRight className="w-4 h-4 text-[#00F2FE]" />
+              </button>
+            </motion.div>
+
+            {/* Trust Bar */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.6, delay: 0.32 }}
+              className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3 px-6 py-4 rounded-2xl bg-[#0A0F1D]/70 border border-white/[0.08] backdrop-blur-xl text-xs sm:text-sm font-mono text-slate-300"
+            >
+              <span className="inline-flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                5 Live APIs on Zyla
+              </span>
+              <span className="text-slate-600 hidden sm:inline">•</span>
+              <span className="inline-flex items-center gap-2">
+                <ShieldCheck className="w-4 h-4 text-[#00F2FE]" />
+                5-Layer SMTP Verification (&lt;1% Bounce)
+              </span>
+              <span className="text-slate-600 hidden sm:inline">•</span>
+              <Link
+                to="/blog"
+                className="inline-flex items-center gap-1.5 hover:text-[#F59E0B] transition-colors"
+              >
+                <Layers className="w-4 h-4 text-[#F59E0B]" />
+                360+ Authority Guides
+              </Link>
+              <span className="text-slate-600 hidden sm:inline">•</span>
+              <a
+                href={STORE_LINKS.contraProfile}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 hover:text-[#00F2FE] transition-colors"
+              >
+                <Zap className="w-4 h-4 text-emerald-400" />
+                0% Escrow via Contra
+              </a>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* INTERACTIVE PRODUCT & API MATRIX */}
+      <ProductApiMatrix activeTab={matrixTab} onTabChange={setMatrixTab} />
+
+      {/* CROSS-SECTOR SOLUTIONS GRID */}
+      <section className="relative py-24 px-4 sm:px-6 lg:px-8 bg-[#050914] border-t border-white/[0.06]">
+        <div className="max-w-7xl mx-auto">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+            <div>
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F59E0B]/10 border border-[#F59E0B]/25 text-[#F59E0B] text-xs font-mono uppercase tracking-widest mb-4">
+                <Globe2 className="w-3.5 h-3.5" />
+                <span>Cross-Sector Engineering</span>
+              </div>
+              <h2 className="text-3xl sm:text-5xl font-display font-bold text-slate-50 tracking-tight">
+                Five Specialized Pillars.{" "}
+                <span className="text-[#00F2FE]">One Engineering Studio.</span>
+              </h2>
             </div>
-          </motion.div>
-        </motion.div>
 
-        <div className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-foreground/40">
-          <span className="text-[10px] uppercase tracking-[0.2em] font-bold">Scroll to Explore</span>
-          <motion.div animate={{ y: [0, 5, 0] }} transition={{ duration: 2, repeat: Infinity }}>
-            <ChevronDown className="w-4 h-4" />
-          </motion.div>
-        </div>
-      </section>
-
-      {/* Intro / Value Prop Section */}
-      <section className="pro-section relative overflow-hidden">
-        <div className="pro-container">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
-            <motion.div
-              initial={{ opacity: 0, x: -30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              transition={{ duration: 1 }}
-              viewport={{ once: true }}
+            <Link
+              to="/solutions"
+              className="inline-flex items-center gap-2 text-sm font-semibold text-[#F59E0B] hover:text-[#fbbf24] transition-colors"
             >
-              <h2 className="text-4xl sm:text-6xl font-bold leading-[1.1] mb-8">
-                Redefining Digital <br />
-                <span className="text-gradient-gold">Standards in Nigeria</span>
-              </h2>
-              <p className="text-xl text-foreground/60 leading-relaxed mb-10 max-w-xl">
-                We bridge the gap between local market realities and global digital standards. 
-                Our solutions are built for speed, reliability, and elegance.
-              </p>
-              
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
-                {[
-                  { icon: ShieldCheck, title: "Enterprise Grade", desc: "Security and scalability built-in." },
-                  { icon: Globe, title: "Global Design", desc: "Aesthetics that compete internationally." },
-                  { icon: Zap, title: "Lightning Fast", desc: "Optimized for Nigerian networks." },
-                  { icon: Smartphone, title: "Mobile First", desc: "Seamless on all screen sizes." }
-                ].map((item, i) => (
-                  <motion.div 
-                    key={i} 
-                    initial={{ opacity: 0, y: 10 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    transition={{ delay: i * 0.1 }}
-                    className="flex flex-col gap-4 group aura-gold"
+              <span>View Full Solutions Hub</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {crossSectorPillars.map((pillar) => (
+              <div
+                key={pillar.id}
+                className="flex flex-col justify-between rounded-2xl p-7 bg-[#0D1426]/75 backdrop-blur-xl border border-white/[0.08] hover:border-[#00F2FE]/35 transition-all duration-300"
+              >
+                <div>
+                  <div className="text-xs font-mono uppercase tracking-widest text-[#00F2FE] mb-3">
+                    {pillar.sector}
+                  </div>
+                  <h3 className="text-xl font-bold text-slate-50 mb-3">
+                    {pillar.title}
+                  </h3>
+                  <p className="text-sm text-slate-400 leading-relaxed mb-5">
+                    {pillar.description}
+                  </p>
+                  <div className="space-y-2 mb-6">
+                    {pillar.tools.map((tool) => (
+                      <div
+                        key={tool}
+                        className="flex items-center gap-2 text-xs font-mono text-slate-300"
+                      >
+                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                        <span>{tool}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {pillar.isExternal ? (
+                  <a
+                    href={pillar.ctaUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-between px-4 py-3 rounded-xl bg-white/[0.04] hover:bg-[#F59E0B] hover:text-slate-950 border border-white/10 text-sm font-semibold text-slate-100 transition-all"
                   >
-                    <div className="h-14 w-14 rounded-2xl glass flex items-center justify-center text-primary group-hover:scale-110 transition-all duration-500">
-                      <item.icon className="w-7 h-7" />
-                    </div>
-                    <div>
-                      <h3 className="font-bold text-xl mb-1 tracking-tight text-gradient-silver group-hover:text-primary transition-colors">{item.title}</h3>
-                      <p className="text-sm text-foreground/50 leading-relaxed">{item.desc}</p>
-                    </div>
-                  </motion.div>
-                ))}
+                    <span>{pillar.ctaLabel}</span>
+                    <ArrowUpRight className="w-4 h-4" />
+                  </a>
+                ) : (
+                  <Link
+                    to={pillar.ctaUrl}
+                    className="inline-flex items-center justify-between px-4 py-3 rounded-xl bg-white/[0.04] hover:bg-[#F59E0B] hover:text-slate-950 border border-white/10 text-sm font-semibold text-slate-100 transition-all"
+                  >
+                    <span>{pillar.ctaLabel}</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </Link>
+                )}
               </div>
-            </motion.div>
-
-            <motion.div 
-              initial={{ opacity: 0, scale: 0.9 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 1 }}
-              viewport={{ once: true }}
-              className="relative aspect-square"
-            >
-               <div className="absolute inset-0 bg-primary/20 rounded-[3rem] blur-[100px] transform rotate-12" />
-               <GlassContainer className="h-full w-full">
-                 <img src="/images/lux-audit.svg" alt="Digital Excellence" className="w-full h-full object-cover" />
-                 <div className="absolute inset-0 bg-gradient-to-t from-primary-navy/80 to-transparent" />
-                 
-                 <div className="absolute bottom-10 left-10 right-10">
-                   <GlassContainer className="p-6 flex items-center justify-between !rounded-2xl" animate={false}>
-                     <div>
-                       <div className="text-[10px] font-bold uppercase tracking-widest text-primary mb-1">Impact Analysis</div>
-                       <div className="text-2xl font-bold">400% Growth</div>
-                     </div>
-                     <div className="h-10 w-10 rounded-full bg-primary flex items-center justify-center text-primary-navy">
-                       <ArrowRight className="w-5 h-5" />
-                     </div>
-                   </GlassContainer>
-                 </div>
-               </GlassContainer>
-            </motion.div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* Solutions Showcase */}
-      <section className="pro-section relative">
-        <div className="pro-container">
-          <div className="max-w-3xl mb-20">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8 }}
-              viewport={{ once: true }}
-            >
-              <h2 className="text-4xl sm:text-6xl font-bold mb-6">Curated Solutions</h2>
-              <p className="text-xl text-foreground/60 leading-relaxed">
-                Tailored digital ecosystems designed for specific industry needs.
-              </p>
-            </motion.div>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-6 lg:grid-cols-12 gap-6">
-            {featured.map((solution, index) => {
-              const isLarge = index === 0 || index === 3;
-              return (
-                <LuxBentoCard
-                  key={solution.id}
-                  title={solution.cardTitle}
-                  description={solution.cardBenefit}
-                  tag="Premium Edition"
-                  href={`/solutions/${solution.id}`}
-                  variant={isLarge ? "gold" : "default"}
-                  className={cn(isLarge ? "md:col-span-3 lg:col-span-6" : "md:col-span-3 lg:col-span-3")}
-                  icon={solution.icon ? <solution.icon className="w-6 h-6" /> : <Sparkles className="w-6 h-6" />}
-                  image="/images/lux-hero.svg"
-                />
-              );
-            })}
-          </div>
-          
-          <motion.div className="mt-20 text-center">
-             <Link to="/solutions">
-               <button className="lux-button lux-button-secondary px-12 group">
-                 View All Solutions 
-                 <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
-               </button>
-             </Link>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* Case Studies */}
-      <section className="pro-section relative">
-        <div className="pro-container">
-           <div className="grid grid-cols-1 lg:grid-cols-12 gap-16">
-             <div className="lg:col-span-5">
-               <motion.div
-                 initial={{ opacity: 0, x: -30 }}
-                 whileInView={{ opacity: 1, x: 0 }}
-                 transition={{ duration: 1 }}
-                 viewport={{ once: true }}
-               >
-                 <h2 className="text-4xl sm:text-6xl font-bold mb-8">Proven Impact</h2>
-                 <p className="text-xl text-foreground/60 leading-relaxed mb-12">
-                   Our partners experience tangible growth and enhanced brand perception.
-                 </p>
-                 <div className="flex flex-col gap-10">
-                   <div className="flex flex-col">
-                     <span className="text-6xl sm:text-8xl font-bold text-gradient-gold">100+</span>
-                     <span className="text-xs uppercase tracking-[0.3em] font-bold text-foreground/40 mt-3">Projects Delivered</span>
-                   </div>
-                   <div className="flex flex-col">
-                     <span className="text-6xl sm:text-8xl font-bold text-gradient-gold">3x</span>
-                     <span className="text-xs uppercase tracking-[0.3em] font-bold text-foreground/40 mt-3">Average ROI</span>
-                   </div>
-                 </div>
-               </motion.div>
-             </div>
-             
-             <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6">
-               {content.caseStudies.items.slice(0, 4).map((study, idx) => (
-                 <motion.div 
-                   key={idx}
-                   initial={{ opacity: 0, scale: 0.95 }}
-                   whileInView={{ opacity: 1, scale: 1 }}
-                   transition={{ duration: 0.8, delay: idx * 0.1 }}
-                   viewport={{ once: true }}
-                   className="p-8 rounded-[2.5rem] glass border-white/5 hover:border-primary/20 transition-all duration-700 hover:scale-[1.03] hover:bg-white/[0.04] relative group"
-                 >
-                   <div className="relative z-10">
-                     <div className="flex justify-between items-start mb-8">
-                       <div className="h-14 w-14 rounded-2xl bg-primary/10 flex items-center justify-center text-primary font-bold text-xl group-hover:scale-110 transition-transform duration-500">
-                         {study.initial}
-                       </div>
-                       <span className="text-[10px] uppercase tracking-[0.3em] font-bold text-foreground/30">{study.industry}</span>
-                     </div>
-                     <p className="text-lg font-medium text-foreground/90 mb-8 leading-relaxed italic">"{study.quote}"</p>
-                     <div className="flex items-center gap-3 text-primary text-sm font-bold uppercase tracking-[0.2em]">
-                       <div className="h-px w-8 bg-primary/30" />
-                       {study.result}
-                     </div>
-                   </div>
-                 </motion.div>
-               ))}
-             </div>
-           </div>
-        </div>
-      </section>
-
-      {/* CTA Section */}
-      <section className="relative pro-section overflow-hidden">
-        <div className="absolute inset-0 bg-primary/5 -z-10 blur-[150px] transform translate-y-1/2" />
-        <div className="pro-container">
-          <div className="max-w-4xl mx-auto text-center px-4">
-            <motion.div
-              initial={{ opacity: 0, scale: 0.9 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 1 }}
-              viewport={{ once: true }}
-            >
-              <h2 className="text-5xl sm:text-7xl lg:text-8xl font-bold mb-8 tracking-tighter">
-                Ready to <span className="text-gradient-gold">Elevate</span>?
-              </h2>
-              <p className="text-xl sm:text-2xl text-foreground/60 mb-12 max-w-2xl mx-auto font-light leading-relaxed">
-                Join the elite circle of Nigerian businesses powered by Bethelmind Analytics.
-              </p>
-              <div className="flex flex-col sm:flex-row justify-center gap-6">
-                <WhatsAppCTA source="home_cta_bottom">
-                  <button className="lux-button lux-button-primary px-12 group">
-                    Chat on WhatsApp
-                    <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-                  </button>
-                </WhatsAppCTA>
-                <Link to="/booking">
-                  <button className="lux-button lux-button-secondary px-12">
-                    Apply for Strategy Session
-                  </button>
-                </Link>
-              </div>
-            </motion.div>
+      {/* BOTTOM CONVERSION & AUTHORITY BANNER */}
+      <section className="relative py-24 px-4 sm:px-6 lg:px-8 bg-[#030712] border-t border-white/[0.06]">
+        <div className="max-w-5xl mx-auto rounded-3xl p-8 sm:p-14 bg-gradient-to-br from-[#0A0F1D] via-[#0D1426] to-[#030712] border border-white/[0.1] shadow-2xl text-center relative overflow-hidden">
+          <div className="absolute -top-24 -right-24 w-72 h-72 bg-[#F59E0B]/15 rounded-full blur-[120px] pointer-events-none" />
+          <div className="relative z-10">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.05] border border-white/10 text-xs font-mono text-slate-300 mb-6">
+              <Terminal className="w-3.5 h-3.5 text-[#00F2FE]" />
+              <span>Ready to Deploy or Custom-Build?</span>
+            </div>
+            <h2 className="text-3xl sm:text-5xl font-display font-bold text-slate-50 tracking-tight mb-5">
+              Ship Faster with Verified APIs, Extensions &amp; Turnkey Vaults
+            </h2>
+            <p className="text-slate-400 text-base sm:text-lg max-w-2xl mx-auto mb-9 leading-relaxed">
+              Start with our 7-day free Zyla API trials, install the B2B Lead
+              Verifier on Chrome, or hire Bethelmind Digital Solutions directly
+              via 0%-commission Contra escrow.
+            </p>
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+              <a
+                href={STORE_LINKS.contraProfile}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-2xl bg-[#F59E0B] hover:bg-[#fbbf24] text-slate-950 font-bold text-sm transition-all shadow-[0_0_28px_rgba(245,158,11,0.3)]"
+              >
+                <span>Hire on Contra ($65/hr • 0% Escrow)</span>
+                <ArrowUpRight className="w-4 h-4" />
+              </a>
+              <a
+                href={STORE_LINKS.selarCreator}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-2xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 text-slate-100 font-semibold text-sm transition-all"
+              >
+                <span>Browse Selar Creator Store</span>
+                <ArrowUpRight className="w-4 h-4" />
+              </a>
+            </div>
           </div>
         </div>
       </section>

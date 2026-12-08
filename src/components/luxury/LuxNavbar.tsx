@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Menu, X, ArrowRight } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
@@ -9,6 +9,7 @@ export default function LuxNavbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
+  const navigate = useNavigate();
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 20);
@@ -18,12 +19,28 @@ export default function LuxNavbar() {
 
   useEffect(() => {
     setIsOpen(false);
-  }, [location.pathname]);
+  }, [location.pathname, location.hash]);
 
-  const navLinks = [
-    { name: "Solutions", path: "/solutions" },
-    { name: "Pricing", path: "/pricing" },
-    { name: "About", path: "/about" },
+  const scrollToMatrix = (tab?: string) => {
+    setIsOpen(false);
+    if (location.pathname !== "/") {
+      navigate(tab ? `/?tab=${tab}#products-matrix` : "/#products-matrix");
+      return;
+    }
+    if (tab) {
+      window.dispatchEvent(new CustomEvent("bethelmind:select-matrix-tab", { detail: tab }));
+    }
+    const el = document.getElementById("products-matrix");
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth" });
+    }
+  };
+
+  const navItems = [
+    { name: "Extensions", action: () => scrollToMatrix("extensions") },
+    { name: "Zyla APIs", action: () => scrollToMatrix("apis") },
+    { name: "Automation & ESG", path: "/solutions" },
+    { name: "Store", path: "/pricing" },
     { name: "Blog", path: "/blog" },
   ];
 
@@ -31,118 +48,119 @@ export default function LuxNavbar() {
     <>
       <header
         className={cn(
-          "fixed top-0 left-0 right-0 z-50 flex justify-center pt-4 px-4 transition-all duration-500 ease-in-out",
-          scrolled ? "pt-2" : "pt-6"
+          "fixed top-0 left-0 right-0 z-50 flex justify-center px-4 transition-all duration-500 ease-in-out",
+          scrolled ? "pt-2.5" : "pt-4"
         )}
       >
         <div
           className={cn(
-            "relative flex items-center justify-between transition-all duration-700",
+            "relative flex items-center justify-between transition-all duration-500",
             scrolled
-              ? "w-full max-w-5xl rounded-full py-2.5 px-8 glass shadow-gold/20 border-white/10"
-              : "w-full max-w-7xl rounded-[2rem] bg-transparent border-transparent py-4 px-6 shadow-none"
+              ? "w-full max-w-6xl rounded-full py-2.5 px-6 sm:px-8 bg-[#0A0F1D]/85 backdrop-blur-xl border border-white/[0.1] shadow-[0_12px_40px_rgba(0,0,0,0.65)]"
+              : "w-full max-w-7xl rounded-2xl bg-[#030712]/60 backdrop-blur-md border border-white/[0.06] py-3.5 px-5 sm:px-6"
           )}
         >
-          {/* Subtle Glow Overlay when scrolled */}
-          {scrolled && (
-            <div className="absolute inset-0 rounded-full bg-primary/5 blur-xl -z-10 animate-pulse" />
-          )}
-          {/* Logo */}
           <Link to="/" className="relative z-10 flex items-center gap-2 group">
-            <BrandLogo className="h-7 w-auto transition-transform duration-300 group-hover:scale-110" />
+            <BrandLogo />
           </Link>
 
           {/* Desktop Nav */}
-          <nav className="hidden md:flex items-center gap-8">
-            {navLinks.map((link) => (
-              <Link
-                key={link.path}
-                to={link.path}
-                className={cn(
-                  "text-[13px] font-semibold uppercase tracking-widest transition-all duration-300 hover:text-primary relative py-2 group",
-                  location.pathname === link.path
-                    ? "text-primary"
-                    : "text-foreground/70"
-                )}
-              >
-                {link.name}
-                <span className={cn(
-                  "absolute bottom-0 left-0 w-full h-[2px] bg-primary transform scale-x-0 transition-transform duration-300 origin-left group-hover:scale-x-100",
-                  location.pathname === link.path && "scale-x-100"
-                )} />
-              </Link>
-            ))}
+          <nav className="hidden lg:flex items-center gap-7" aria-label="Primary Navigation">
+            {navItems.map((item) =>
+              item.path ? (
+                <Link
+                  key={item.name}
+                  to={item.path}
+                  className={cn(
+                    "text-xs font-semibold uppercase tracking-widest transition-colors duration-200 hover:text-[#F59E0B] relative py-2",
+                    location.pathname === item.path ? "text-[#F59E0B]" : "text-slate-300"
+                  )}
+                >
+                  {item.name}
+                </Link>
+              ) : (
+                <button
+                  key={item.name}
+                  onClick={item.action}
+                  className="text-xs font-semibold uppercase tracking-widest text-slate-300 hover:text-[#00F2FE] transition-colors duration-200 py-2"
+                >
+                  {item.name}
+                </button>
+              )
+            )}
           </nav>
 
-          {/* Desktop Actions */}
-          <div className="hidden md:flex items-center gap-3">
-            <Link to="/booking">
-              <button className="lux-button lux-button-primary !px-6 !py-2 !text-xs !min-h-[40px]">
-                Book Call <ArrowRight className="w-3 h-3" />
-              </button>
-            </Link>
+          {/* Desktop CTA */}
+          <div className="hidden lg:flex items-center gap-3">
+            <button
+              onClick={() => scrollToMatrix("all")}
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#F59E0B] hover:bg-[#fbbf24] text-slate-950 font-bold text-xs uppercase tracking-wider transition-all shadow-[0_0_24px_rgba(245,158,11,0.3)]"
+            >
+              <span>Explore Tools</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </button>
           </div>
 
           {/* Mobile Menu Toggle */}
           <button
             onClick={() => setIsOpen(!isOpen)}
-            className="md:hidden relative z-10 p-2 text-foreground hover:text-primary transition-colors"
+            className="lg:hidden relative z-10 p-2 rounded-xl bg-white/[0.05] border border-white/10 text-slate-200 hover:text-[#F59E0B] transition-colors"
             aria-label="Toggle menu"
           >
-            {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            {isOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
         </div>
       </header>
 
-      {/* Mobile Menu Overlay */}
+      {/* Mobile Drawer */}
       <AnimatePresence>
         {isOpen && (
           <motion.div
-            initial={{ opacity: 0, x: "100%" }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: "100%" }}
-            transition={{ type: "spring", damping: 25, stiffness: 200 }}
-            className="fixed inset-0 z-[60] bg-primary-navy/95 backdrop-blur-2xl flex flex-col p-8 md:hidden"
+            initial={{ opacity: 0, y: -12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -12 }}
+            transition={{ duration: 0.2 }}
+            className="fixed inset-0 z-40 lg:hidden bg-[#030712]/95 backdrop-blur-2xl pt-24 px-6 pb-8 flex flex-col justify-between"
           >
-            <div className="flex justify-between items-center mb-12">
-               <BrandLogo className="h-7 w-auto" />
-               <button onClick={() => setIsOpen(false)} className="p-2 glass rounded-full">
-                 <X className="w-6 h-6" />
-               </button>
-            </div>
-
-            <nav className="flex flex-col gap-8">
-              {navLinks.map((link, i) => (
-                <motion.div
-                  key={link.path}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: i * 0.1 }}
-                >
+            <nav className="flex flex-col gap-3">
+              {navItems.map((item) =>
+                item.path ? (
                   <Link
-                    to={link.path}
+                    key={item.name}
+                    to={item.path}
                     onClick={() => setIsOpen(false)}
-                    className="text-4xl font-bold hover:text-primary transition-colors flex items-center justify-between group"
+                    className="px-4 py-3.5 rounded-2xl bg-white/[0.04] border border-white/[0.06] text-base font-semibold text-slate-100 hover:border-[#F59E0B]/40"
                   >
-                    {link.name}
-                    <ArrowRight className="w-8 h-8 opacity-0 -translate-x-4 transition-all group-hover:opacity-100 group-hover:translate-x-0" />
+                    {item.name}
                   </Link>
-                </motion.div>
-              ))}
+                ) : (
+                  <button
+                    key={item.name}
+                    onClick={item.action}
+                    className="text-left px-4 py-3.5 rounded-2xl bg-white/[0.04] border border-white/[0.06] text-base font-semibold text-slate-100 hover:border-[#00F2FE]/40"
+                  >
+                    {item.name}
+                  </button>
+                )
+              )}
             </nav>
-            
-            <motion.div 
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.5 }}
-              className="mt-auto"
-            >
-              <Link to="/booking" onClick={() => setIsOpen(false)}>
-                <button className="lux-button lux-button-primary w-full text-lg py-6">
-                  Book Strategy Call
-                </button>
+
+            <div className="space-y-3">
+              <button
+                onClick={() => scrollToMatrix("all")}
+                className="w-full inline-flex items-center justify-center gap-2 px-6 py-4 rounded-2xl bg-[#F59E0B] text-slate-950 font-bold text-sm uppercase tracking-wider"
+              >
+                <span>Explore Tools</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
+              <Link
+                to="/about"
+                onClick={() => setIsOpen(false)}
+                className="block w-full text-center py-3 text-sm text-slate-400 hover:text-white"
+              >
+                About Bethelmind Digital Solutions
               </Link>
-            </motion.div>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>

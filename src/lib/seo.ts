@@ -93,7 +93,7 @@ export function buildOrganizationSchema(origin: string): JsonLdObject {
   return {
     "@context": "https://schema.org",
     "@type": "Organization",
-    name: "Bethelmind Analytics",
+    name: "Bethelmind Digital Solutions",
     url: origin,
     sameAs: [],
   };
@@ -103,7 +103,7 @@ export function buildWebsiteSchema(origin: string): JsonLdObject {
   return {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    name: "Bethelmind Analytics",
+    name: "Bethelmind Digital Solutions",
     url: origin,
   };
 }

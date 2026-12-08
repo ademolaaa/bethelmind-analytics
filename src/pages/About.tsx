@@ -1,156 +1,130 @@
-import { Users, Target, Heart } from "lucide-react";
-import { useContent } from "../context/useContent";
-import { motion, Variants } from "framer-motion";
+import { ArrowUpRight, Cpu, Globe2, ShieldCheck, Sparkles } from "lucide-react";
+import { Link } from "react-router-dom";
 import Seo from "@/components/Seo";
-import RichText from "@/components/RichText";
+import { STORE_LINKS } from "@/data/productsCatalog";
+import { useContent } from "../context/useContent";
 
 export default function About() {
-  const { content, cmsMeta } = useContent();
-  const { about } = content;
+  const { cmsMeta } = useContent();
 
-  const containerVariants: Variants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.1
-      }
-    }
-  };
-
-  const fadeInUp: Variants = {
-    hidden: { opacity: 0, y: 30 },
-    visible: { 
-      opacity: 1, 
-      y: 0, 
-      transition: { duration: 0.6, ease: "easeOut" } 
-    }
-  };
-
-  // Fallback if data is missing
-  const hero = about?.hero || { title: "About Bethelmind Analytics", subtitle: "Mission to democratize data." };
-  const mission = about?.mission || { 
-    title: "Our Mission", 
-    description: "Data is the lifeblood...", 
-    values: [] 
-  };
-
-  const getIcon = (iconName: string) => {
-    switch(iconName) {
-      case "Target": return <Target className="h-6 w-6" />;
-      case "Users": return <Users className="h-6 w-6" />;
-      case "Heart": return <Heart className="h-6 w-6" />;
-      default: return <Target className="h-6 w-6" />;
-    }
-  };
+  const pillars = [
+    {
+      icon: Cpu,
+      title: "Developer APIs & Chrome Extensions",
+      description:
+        "We ship production developer tools on Zyla API Hub and the Chrome Web Store — from 5-layer B2B email verification to token-efficient URL-to-LLM Markdown conversion.",
+    },
+    {
+      icon: Globe2,
+      title: "Autonomous B2B & Browser Workflows",
+      description:
+        "We design resilient AI/RAG pipelines, automated lead intelligence engines, and zero-touch multi-channel outreach infrastructure for global and Nigerian teams.",
+    },
+    {
+      icon: ShieldCheck,
+      title: "CleanTech, ESG & Enterprise Governance",
+      description:
+        "Our Lagos advisory desk delivers ISO 9001:2015, PMBOK, and World Bank ESF-aligned project governance, energy feasibility vaults, and ESG data telemetry.",
+    },
+  ];
 
   return (
-    <div className="bg-luxury-midnight text-luxury-champagne font-body">
+    <div className="bg-[#030712] text-slate-50 min-h-screen">
       <Seo
-        title={cmsMeta["/about"]?.title ?? "About | Bethelmind Analytics"}
+        title={
+          cmsMeta["/about"]?.title ??
+          "About | Bethelmind Digital Solutions"
+        }
         description={
           cmsMeta["/about"]?.description ??
-          "We build websites, automation, and analytics systems for Nigerian SMEs. Learn our mission, values, and how we deliver measurable growth."
+          "Bethelmind Digital Solutions is a cross-sector engineering studio building Chrome Extensions, AI/RAG Developer APIs, B2B Lead Intelligence, and Enterprise ESG/CleanTech Data Systems."
         }
         canonicalPath="/about"
-        robots={cmsMeta["/about"]?.robots || undefined}
-        og={{ type: "website", image: cmsMeta["/about"]?.ogImage || "/images/lux-hero.svg" }}
-        breadcrumbs={[
-          { name: "Home", path: "/" },
-          { name: "About", path: "/about" },
-        ]}
       />
-      {/* Hero Section */}
-      <div className="relative bg-luxury-charcoal text-luxury-champagne py-24 sm:py-32 overflow-hidden">
-        <div className="absolute inset-0 pointer-events-none">
-          <img
-            src="/images/lux-hero.svg"
-            alt=""
-            aria-hidden="true"
-            className="absolute inset-0 h-full w-full object-cover opacity-[0.03]"
-            decoding="async"
-          />
-          <div className="lux-hero-grid" />
-          <motion.div
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 1.2, ease: "easeOut" }}
-            className="absolute -top-48 right-0"
-          >
-            <div className="h-[38rem] w-[38rem] rounded-full bg-luxury-gold/10 blur-3xl" />
-          </motion.div>
-          <motion.div
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 1.2, delay: 0.2, ease: "easeOut" }}
-            className="absolute top-24 -left-24"
-          >
-            <div className="h-[38rem] w-[38rem] rounded-full bg-luxury-sapphire/10 blur-3xl" />
-          </motion.div>
-        </div>
-        <div className="lux-container text-center relative z-10">
-          <motion.h1 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            className="text-4xl font-display font-bold tracking-tight text-luxury-gold sm:text-5xl lg:text-6xl"
-          >
-            {hero.title}
-          </motion.h1>
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-          >
-            <RichText html={hero.subtitle} className="mt-6 max-w-2xl mx-auto text-xl text-luxury-ivory/80" />
-          </motion.div>
-        </div>
-      </div>
 
-      {/* Mission Section */}
-      <div className="py-16 sm:py-24 bg-luxury-midnight relative">
-        <div className="lux-container">
-          <div className="lg:grid lg:grid-cols-2 lg:gap-24 lg:items-center">
-            <motion.div
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true }}
-              variants={containerVariants}
-              className="bg-luxury-charcoal/50 backdrop-blur-sm rounded-lux-2xl p-8 border border-luxury-gold/20"
-            >
-              <motion.h2 variants={fadeInUp} className="text-3xl font-display font-bold text-luxury-gold tracking-tight sm:text-4xl">
-                {mission.title}
-              </motion.h2>
-              <motion.div variants={fadeInUp}>
-                <RichText html={mission.description} className="mt-6 max-w-3xl text-lg text-luxury-champagne/80 leading-relaxed" />
-              </motion.div>
-            </motion.div>
-            <motion.div 
-              className="mt-12 lg:mt-0"
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true }}
-              variants={containerVariants}
-            >
-              <div className="space-y-10">
-                {mission.values.map((value, index) => (
-                  <motion.div key={index} variants={fadeInUp} className="flex">
-                    <div className="flex-shrink-0">
-                      <div className="flex items-center justify-center h-12 w-12 rounded-lux-lg bg-luxury-sapphire text-luxury-champagne">
-                        {getIcon(value.icon)}
-                      </div>
-                    </div>
-                    <div className="ml-4">
-                      <h3 className="text-lg leading-6 font-bold text-luxury-gold">{value.title}</h3>
-                      <p className="mt-2 text-base text-luxury-champagne/80">{value.description}</p>
-                    </div>
-                  </motion.div>
-                ))}
+      <section className="relative pt-32 pb-20 px-4 sm:px-6 lg:px-8 overflow-hidden">
+        <div className="max-w-5xl mx-auto">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#0A0F1D]/90 border border-white/10 text-xs font-mono uppercase tracking-[0.2em] text-[#00F2FE] mb-6">
+            <Sparkles className="w-3.5 h-3.5 text-[#F59E0B]" />
+            <span>About Bethelmind Digital Solutions</span>
+          </div>
+          <h1 className="text-4xl sm:text-6xl font-display font-bold tracking-tight leading-tight mb-6">
+            Cross-Sector Engineering for{" "}
+            <span className="text-[#F59E0B]">AI, B2B &amp; CleanTech</span>
+          </h1>
+          <p className="text-lg sm:text-xl text-slate-300/90 leading-relaxed max-w-3xl">
+            <strong>Bethelmind Digital Solutions</strong> (formerly{" "}
+            <em>Bethelmind Analytics</em>) is a cross-sector engineering studio
+            building Chrome Extensions, AI/RAG Developer APIs on Zyla, B2B Lead
+            Intelligence, Autonomous Browser Workflows, and Enterprise
+            ESG/CleanTech Data Systems for global and Nigerian buyers.
+          </p>
+        </div>
+      </section>
+
+      <section className="py-12 px-4 sm:px-6 lg:px-8 border-t border-white/[0.06]">
+        <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6">
+          {pillars.map((p) => {
+            const Icon = p.icon;
+            return (
+              <div
+                key={p.title}
+                className="p-7 rounded-2xl bg-[#0A0F1D]/80 border border-white/[0.08]"
+              >
+                <div className="w-11 h-11 rounded-xl bg-[#00F2FE]/10 border border-[#00F2FE]/25 flex items-center justify-center text-[#00F2FE] mb-5">
+                  <Icon className="w-5 h-5" />
+                </div>
+                <h2 className="text-lg font-bold text-slate-50 mb-3">
+                  {p.title}
+                </h2>
+                <p className="text-sm text-slate-400 leading-relaxed">
+                  {p.description}
+                </p>
               </div>
-            </motion.div>
+            );
+          })}
+        </div>
+      </section>
+
+      <section className="py-16 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-5xl mx-auto rounded-3xl p-8 sm:p-12 bg-[#0D1426]/80 border border-white/[0.08] flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div>
+            <h2 className="text-2xl sm:text-3xl font-display font-bold text-slate-50 mb-2">
+              Work with Bethelmind Digital Solutions
+            </h2>
+            <p className="text-sm sm:text-base text-slate-400 max-w-xl">
+              Connect on LinkedIn, explore our 360+ GEO-optimized engineering
+              playbooks, or start a 0%-escrow engagement on Contra.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-3">
+            <a
+              href={STORE_LINKS.linkedinProfile}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-sm font-semibold text-slate-100"
+            >
+              <span>LinkedIn</span>
+              <ArrowUpRight className="w-4 h-4" />
+            </a>
+            <a
+              href={STORE_LINKS.contraProfile}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#F59E0B] hover:bg-[#fbbf24] text-slate-950 font-bold text-sm"
+            >
+              <span>Hire on Contra</span>
+              <ArrowUpRight className="w-4 h-4" />
+            </a>
+            <Link
+              to="/blog"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#00F2FE]/10 border border-[#00F2FE]/30 text-[#00F2FE] text-sm font-semibold"
+            >
+              <span>Read Blog</span>
+            </Link>
           </div>
         </div>
-      </div>
+      </section>
     </div>
   );
 }

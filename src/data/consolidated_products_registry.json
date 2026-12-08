@@ -1,0 +1,22 @@
+{
+  "b2b_lead_verifier": {
+    "name": "B2B Lead & Domain Verifier",
+    "chrome_web_store_url": "https://chromewebstore.google.com/search/B2B%20Lead%20Domain%20Verifier",
+    "selar_pro_url": "https://selar.com/m/oyelakintosin",
+    "zyla_api_url": "https://zylalabs.com/api-marketplace/other/b2b+lead+and+domain+verifier+api/16027",
+    "status": "live"
+  },
+  "llm_markdown_api": {
+    "name": "HTML and URL to LLM Markdown API",
+    "zyla_api_url": "https://zylalabs.com/api-marketplace/other/html+and+url+to+llm+markdown+api/16030",
+    "endpoint_url": "http://169.58.182.92:8090/html-to-markdown-cleaner/v1/to-markdown",
+    "status": "live"
+  },
+  "academic_citation_assistant": {
+    "name": "Academic Citation & Readability Assistant",
+    "chrome_web_store_url": "PENDING_CHROME_APPROVAL",
+    "chrome_approved": false,
+    "status": "pending_chrome_approval"
+  },
+  "blog_portal_url": "https://www.bethelmindanalytics.com/blog"
+}

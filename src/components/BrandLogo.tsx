@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { BarChart3 } from "lucide-react";
+import { Cpu } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 type BrandLogoProps = {
@@ -18,28 +18,32 @@ export default function BrandLogo({
   const [imageError, setImageError] = useState(false);
 
   return (
-    <div className={cn("flex items-center gap-2", className)}>
+    <div className={cn("flex items-center gap-2.5", className)}>
       {!imageError ? (
         <img
           src="/logo.svg"
-          alt="Bethelmind"
+          alt="Bethelmind Digital Solutions"
           className={cn("h-8 w-auto", logoClassName)}
           loading="eager"
           decoding="async"
           onError={() => setImageError(true)}
         />
       ) : (
-        <div className="p-2 bg-slate-50 rounded-xl border border-slate-200/60">
-          <BarChart3 className="h-6 w-6 text-brand-blue" />
+        <div className="p-2 bg-[#0A0F1D] rounded-xl border border-[#F59E0B]/30 shadow-[0_0_16px_rgba(245,158,11,0.18)]">
+          <Cpu className="h-5 w-5 text-[#F59E0B]" />
         </div>
       )}
 
       {showWordmark && (
-        <span className={cn("font-display font-bold text-xl tracking-tight", wordmarkClassName)}>
-          Bethelmind
-        </span>
+        <div className={cn("flex flex-col leading-none", wordmarkClassName)}>
+          <span className="font-display font-bold text-base sm:text-lg tracking-tight text-slate-50">
+            Bethelmind
+          </span>
+          <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#F59E0B]">
+            Digital Solutions
+          </span>
+        </div>
       )}
     </div>
   );
 }
-

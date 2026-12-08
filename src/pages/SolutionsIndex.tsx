@@ -1,176 +1,143 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { ArrowRight, Sparkles, MessageCircle } from "lucide-react";
+import { ArrowRight, ArrowUpRight, CheckCircle2, Sparkles } from "lucide-react";
 import Seo from "@/components/Seo";
-import WhatsAppCTA from "@/components/WhatsAppCTA";
-import { solutions } from "@/data/solutions";
+import ProductApiMatrix from "@/components/ProductApiMatrix";
+import { crossSectorPillars, STORE_LINKS } from "@/data/productsCatalog";
 import { useContent } from "@/context/useContent";
-import { resolveCmsIcon } from "@/lib/iconMap";
-import GlassContainer from "@/components/luxury/GlassContainer";
-import LuxBentoCard from "@/components/luxury/LuxBentoCard";
-import { cn } from "@/lib/utils";
-
-const platforms = [
-  {
-    title: "Growth Suite (SME Growth Ops)",
-    description: "Website + WhatsApp sales + invoices/collections + dashboards. For Nigerian SMEs losing leads.",
-    ids: ["sme-website", "whatsapp-crm-sales-automation", "invoice-collections-payment-automation"],
-    funnelKey: "growth-suite",
-    badge: "Most Demanded",
-  },
-  {
-    title: "Commerce Suite (Retail + Ecommerce)",
-    description: "POS + inventory control + ecommerce + reporting. For pharmacies and stores.",
-    ids: ["ecommerce-website", "niche-pos-inventory-systems", "inventory-management"],
-    funnelKey: "commerce-suite",
-  },
-  {
-    title: "Education Suite",
-    description: "School portal software for Nigeria: results, fee payments, and admissions.",
-    ids: ["school-digitization-system", "school-portal", "admissions-cbt"],
-    funnelKey: "education-suite",
-    badge: "Bestseller",
-  },
-  {
-    title: "Healthcare Suite",
-    description: "Clinic software in Nigeria: appointments, billing/receipts and pharmacy stock.",
-    ids: ["hospital-appointments", "hospital-billing", "booking-customer-portal-system"],
-    funnelKey: "healthcare-suite",
-  }
-] as const;
 
 export default function SolutionsIndex() {
-  const { cmsMeta, cmsSolutions } = useContent();
+  const { cmsMeta } = useContent();
   const meta = cmsMeta["/solutions"];
 
-  const mergedSolutions = (Array.isArray(cmsSolutions) && cmsSolutions.length > 0
-    ? cmsSolutions
-        .filter((s) => s && typeof s === "object")
-        .map((s) => {
-          const anyS = s as Record<string, unknown>;
-          const iconName = typeof anyS.iconName === "string" ? anyS.iconName : undefined;
-          return { ...(anyS as unknown as typeof solutions[number]), icon: resolveCmsIcon(iconName) };
-        })
-    : solutions) as typeof solutions;
-
-  function byIdMerged(id: string) {
-    return mergedSolutions.find((s) => s.id === id);
-  }
-
   return (
-    <div className="bg-primary-navy text-foreground selection:bg-primary/30 min-h-screen mesh-gradient">
+    <div className="bg-[#030712] text-slate-50 selection:bg-[#F59E0B]/30 min-h-screen">
       <Seo
-        title={meta?.title ?? "Business Software in Nigeria | Bethelmind SaaS Platforms"}
-        description={meta?.description ?? "Explore productized business software for Nigeria."}
+        title={
+          meta?.title ??
+          "Solutions, Extensions & Zyla APIs | Bethelmind Digital Solutions"
+        }
+        description={
+          meta?.description ??
+          "Explore Bethelmind Digital Solutions: Chrome Extensions, 5 Live Zyla APIs, AI/RAG Engineering, CleanTech & ESG Advisory, and Nigerian SME Automation."
+        }
         canonicalPath="/solutions"
       />
 
-      <section className="relative pt-32 pb-20 px-4 overflow-hidden">
-        <div className="absolute inset-0 z-0 pointer-events-none">
-          <div className="absolute top-0 right-1/4 w-[60%] h-[60%] bg-primary/10 rounded-full blur-[160px]" />
-          <div className="absolute bottom-0 left-1/4 w-[60%] h-[60%] bg-accent/10 rounded-full blur-[160px]" />
+      <section className="relative pt-32 pb-16 px-4 sm:px-6 lg:px-8 overflow-hidden">
+        <div className="absolute inset-0 pointer-events-none">
+          <div className="absolute top-0 right-1/4 w-[480px] h-[480px] bg-[#00F2FE]/10 rounded-full blur-[160px]" />
+          <div className="absolute bottom-0 left-1/4 w-[480px] h-[480px] bg-[#F59E0B]/10 rounded-full blur-[160px]" />
         </div>
 
         <div className="relative z-10 max-w-6xl mx-auto text-center">
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
-            <div className="lux-badge mb-8 mx-auto">
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>SME Growth Frameworks</span>
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4 }}
+          >
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#0A0F1D]/90 border border-white/10 text-xs font-mono uppercase tracking-[0.2em] text-[#00F2FE] mb-6">
+              <Sparkles className="w-3.5 h-3.5 text-[#F59E0B]" />
+              <span>Cross-Sector Engineering Hub</span>
             </div>
-            <h1 className="text-5xl sm:text-7xl font-bold tracking-tighter mb-6 text-gradient-gold">
-              Engineered for ROI
+            <h1 className="text-4xl sm:text-6xl font-display font-bold tracking-tight mb-6">
+              Solutions Engineered for{" "}
+              <span className="text-[#F59E0B]">Global &amp; Lagos Scale</span>
             </h1>
-            <p className="text-xl text-foreground/60 max-w-2xl mx-auto leading-relaxed font-light">
-              Pick a platform. Start with the highest ROI module. We bundle the core modules you need for one outcome: more growth.
+            <p className="text-lg sm:text-xl text-slate-400 max-w-2xl mx-auto leading-relaxed">
+              From 5 live developer APIs on Zyla and Chrome extensions to
+              ISO-aligned CleanTech/ESG governance and Nigerian SME automation.
             </p>
-            
-            <div className="mt-12 flex flex-col sm:flex-row justify-center gap-6">
-              <WhatsAppCTA source="solutions_hub_hero">
-                <button className="lux-button lux-button-primary px-10 group">
-                  Chat on WhatsApp
-                  <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-                </button>
-              </WhatsAppCTA>
-              <Link to="/booking">
-                <button className="lux-button lux-button-secondary px-10">
-                  Apply for Strategy Session
-                </button>
-              </Link>
-            </div>
           </motion.div>
         </div>
       </section>
 
-      <section className="pb-32 px-4 relative z-10">
-        <div className="max-w-6xl mx-auto space-y-24">
-          {platforms.map((platform, pIdx) => {
-            const items = platform.ids.map(byIdMerged).filter(Boolean) as Array<NonNullable<ReturnType<typeof byIdMerged>>>;
-            if (items.length === 0) return null;
-            
-            return (
-              <motion.div 
-                key={platform.title}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: pIdx * 0.1 }}
-              >
-                <div className="flex items-center justify-between mb-10 gap-4 flex-wrap">
-                  <div>
-                    <div className="flex items-center gap-4 mb-2">
-                      <h2 className="text-3xl font-bold text-gradient-silver">{platform.title}</h2>
-                      {platform.badge && (
-                        <span className="px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-[10px] font-bold uppercase tracking-widest animate-pulse">
-                          {platform.badge}
-                        </span>
-                      )}
+      {/* Cross-Sector Pillars Grid */}
+      <section className="py-12 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {crossSectorPillars.map((pillar) => (
+            <div
+              key={pillar.id}
+              className="flex flex-col justify-between rounded-2xl p-7 bg-[#0D1426]/80 backdrop-blur-xl border border-white/[0.08] hover:border-[#F59E0B]/40 transition-all"
+            >
+              <div>
+                <div className="text-xs font-mono uppercase tracking-widest text-[#00F2FE] mb-3">
+                  {pillar.sector}
+                </div>
+                <h2 className="text-xl font-bold text-slate-50 mb-3">
+                  {pillar.title}
+                </h2>
+                <p className="text-sm text-slate-400 leading-relaxed mb-5">
+                  {pillar.description}
+                </p>
+                <div className="space-y-2 mb-6">
+                  {pillar.tools.map((tool) => (
+                    <div
+                      key={tool}
+                      className="flex items-center gap-2 text-xs font-mono text-slate-300"
+                    >
+                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                      <span>{tool}</span>
                     </div>
-                    <p className="text-foreground/50 max-w-2xl">{platform.description}</p>
-                  </div>
-                  <Link to={`/lp/${platform.funnelKey}`} className="text-xs font-bold uppercase tracking-widest text-primary hover:underline">
-                    View Blueprint →
-                  </Link>
+                  ))}
                 </div>
+              </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                  {items.map((solution, sIdx) => {
-                    const Icon = solution.icon || Sparkles;
-                    return (
-                      <LuxBentoCard
-                        key={solution.id}
-                        title={solution.cardTitle}
-                        description={solution.cardBenefit}
-                        tag={solution.targetAudience}
-                        href={`/solutions/${solution.id}`}
-                        variant="default"
-                        className="h-full"
-                        icon={<Icon className="w-5 h-5" />}
-                        image="/images/lux-hero.svg"
-                      />
-                    );
-                  })}
-                </div>
-              </motion.div>
-            );
-          })}
-        </div>
-
-        <div className="mt-32 max-w-4xl mx-auto">
-          <GlassContainer className="p-12 text-center relative overflow-hidden">
-            <div className="absolute inset-0 bg-primary/5 -z-10 blur-3xl transform translate-y-1/2" />
-            <h2 className="text-4xl font-bold mb-6">Need a Custom Blueprint?</h2>
-            <p className="text-lg text-foreground/60 mb-10 max-w-2xl mx-auto">
-              Our architects can design a tailored digital ecosystem for your specific business requirements.
-            </p>
-            <div className="flex flex-col sm:flex-row justify-center gap-6">
-              <WhatsAppCTA source="solutions_bottom">
-                <button className="lux-button lux-button-primary px-12 group">
-                  <MessageCircle className="w-5 h-5" />
-                  Instant Architect Chat
-                </button>
-              </WhatsAppCTA>
+              {pillar.isExternal ? (
+                <a
+                  href={pillar.ctaUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-between px-4 py-3 rounded-xl bg-white/[0.04] hover:bg-[#F59E0B] hover:text-slate-950 border border-white/10 text-sm font-semibold text-slate-100 transition-all"
+                >
+                  <span>{pillar.ctaLabel}</span>
+                  <ArrowUpRight className="w-4 h-4" />
+                </a>
+              ) : (
+                <Link
+                  to={pillar.ctaUrl}
+                  className="inline-flex items-center justify-between px-4 py-3 rounded-xl bg-white/[0.04] hover:bg-[#F59E0B] hover:text-slate-950 border border-white/10 text-sm font-semibold text-slate-100 transition-all"
+                >
+                  <span>{pillar.ctaLabel}</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+              )}
             </div>
-          </GlassContainer>
+          ))}
+        </div>
+      </section>
+
+      {/* Unified Product & API Matrix */}
+      <ProductApiMatrix />
+
+      {/* Direct Advisory CTA */}
+      <section className="py-16 px-4 sm:px-6 lg:px-8 border-t border-white/[0.06]">
+        <div className="max-w-4xl mx-auto text-center">
+          <h2 className="text-2xl sm:text-4xl font-display font-bold text-slate-50 mb-4">
+            Need a Custom RAG Pipeline, Chrome Extension, or ESG System?
+          </h2>
+          <p className="text-slate-400 mb-8">
+            Engage Bethelmind Digital Solutions with 0% commission escrow on
+            Contra or schedule a direct architecture session.
+          </p>
+          <div className="flex flex-col sm:flex-row justify-center gap-4">
+            <a
+              href={STORE_LINKS.contraProfile}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-2xl bg-[#F59E0B] hover:bg-[#fbbf24] text-slate-950 font-bold text-sm"
+            >
+              <span>Book on Contra ($65/hr)</span>
+              <ArrowUpRight className="w-4 h-4" />
+            </a>
+            <Link
+              to="/booking"
+              className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-2xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 text-slate-100 font-semibold text-sm"
+            >
+              <span>Schedule Strategy Call</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
         </div>
       </section>
     </div>

@@ -2,6 +2,14 @@
   "version": 2,
   "rewrites": [
     {
+      "source": "/redeem",
+      "destination": "/redeem.html"
+    },
+    {
+      "source": "/redeem/(.*)",
+      "destination": "/redeem.html"
+    },
+    {
       "source": "/affiliates",
       "destination": "/affiliates.html"
     },
@@ -12,6 +20,10 @@
     {
       "source": "/partner",
       "destination": "/partner.html"
+    },
+    {
+      "source": "/api/redeem",
+      "destination": "/api/redeem.js"
     },
     {
       "source": "/api/(.*)",

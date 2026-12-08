@@ -24,117 +24,194 @@ const Dashboard = lazy(() => import("@/pages/Dashboard"));
 const BlogIndex = lazy(() => import("@/pages/BlogIndex"));
 const BlogPost = lazy(() => import("@/pages/BlogPost"));
 const CampaignLanding = lazy(() => import("@/pages/CampaignLanding"));
+const LagosShortletControlKit = lazy(() => import("@/pages/LagosShortletControlKit"));
+const AffiliatesPage = lazy(() => import("@/pages/AffiliatesPage"));
 
-const AffiliatesPage = lazy(() => import("@/pages/AffiliatesPage"));\nexport default function App() {
+const PageLoader = () => (
+  <div className="min-h-[60vh] flex items-center justify-center bg-[#030712]">
+    <div className="animate-spin rounded-full h-9 w-9 border-t-2 border-b-2 border-[#F59E0B]" />
+  </div>
+);
+
+export default function App() {
   return (
     <ContentProvider>
       <Router>
         <SmoothScroll>
-        <TrackingBootstrap />
-        <MetaPixelPageView />
-        <FunnelTracker />
-        <Routes>\n          <Route path="/affiliates" element={
-            <Suspense fallback={<div className="min-h-screen flex items-center justify-center bg-black"><div className="animate-spin rounded-full h-10 w-10 border-t-2 border-b-2 border-emerald-500" /></div>}>
-              <AffiliatesPage />
-            </Suspense>
-          } />
-          <Route path="/affiliate" element={
-            <Suspense fallback={<div className="min-h-screen flex items-center justify-center bg-black"><div className="animate-spin rounded-full h-10 w-10 border-t-2 border-b-2 border-emerald-500" /></div>}>
-              <AffiliatesPage />
-            </Suspense>
-          } />\n
-          <Route path="/admin" element={
-            <Suspense fallback={<div className="min-h-screen flex items-center justify-center bg-luxury-champagne"><div className="animate-spin rounded-full h-10 w-10 border-t-2 border-b-2 border-luxury-gold" /></div>}>
-              <Admin />
-            </Suspense>
-          } />
-          <Route path="/lp/:slug" element={
-            <Suspense fallback={<div className="min-h-screen flex items-center justify-center bg-luxury-champagne"><div className="animate-spin rounded-full h-10 w-10 border-t-2 border-b-2 border-luxury-gold" /></div>}>
-              <CampaignLanding />
-            </Suspense>
-          } />
-          <Route path="*" element={
-            <Layout>
-              <Routes>
-                <Route path="/" element={
-                  <Suspense fallback={<div className="min-h-[50vh] flex items-center justify-center bg-luxury-champagne"><div className="animate-spin rounded-full h-10 w-10 border-t-2 border-b-2 border-luxury-gold" /></div>}>
-                    <Home />
-                  </Suspense>
-                } />
-                <Route path="/pricing" element={
-                  <Suspense fallback={<div className="min-h-[40vh] flex items-center justify-center bg-luxury-champagne"><div className="animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-luxury-gold" /></div>}>
-                    <Pricing />
-                  </Suspense>
-                } />
-                <Route path="/solutions" element={
-                  <Suspense fallback={<div className="min-h-[40vh] flex items-center justify-center bg-luxury-champagne"><div className="animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-luxury-gold" /></div>}>
-                    <SolutionsIndex />
-                  </Suspense>
-                } />
-                <Route path="/about" element={
-                  <Suspense fallback={<div className="min-h-[40vh] flex items-center justify-center bg-luxury-champagne"><div className="animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-luxury-gold" /></div>}>
-                    <About />
-                  </Suspense>
-                } />
-                <Route path="/contact" element={
-                  <Suspense fallback={<div className="min-h-[40vh] flex items-center justify-center bg-luxury-champagne"><div className="animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-luxury-gold" /></div>}>
-                    <Contact />
-                  </Suspense>
-                } />
-                <Route path="/signup" element={
-                  <Suspense fallback={<div className="min-h-[40vh] flex items-center justify-center bg-luxury-champagne"><div className="animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-luxury-gold" /></div>}>
-                    <Signup />
-                  </Suspense>
-                } />
-                <Route path="/solutions/:slug" element={
-                  <Suspense fallback={<div className="min-h-[40vh] flex items-center justify-center bg-luxury-champagne"><div className="animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-luxury-gold" /></div>}>
-                    <ServicePage />
-                  </Suspense>
-                } />
-                <Route path="/booking" element={
-                  <Suspense fallback={<div className="min-h-[40vh] flex items-center justify-center bg-luxury-champagne"><div className="animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-luxury-gold" /></div>}>
-                    <BookingPage />
-                  </Suspense>
-                } />
-                <Route path="/free-audit" element={
-                  <Suspense fallback={<div className="min-h-[40vh] flex items-center justify-center bg-luxury-champagne"><div className="animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-luxury-gold" /></div>}>
-                    <LeadMagnetPage />
-                  </Suspense>
-                } />
-                <Route path="/thank-you" element={
-                  <Suspense fallback={<div className="min-h-[40vh] flex items-center justify-center bg-luxury-champagne"><div className="animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-luxury-gold" /></div>}>
-                    <ThankYouPage />
-                  </Suspense>
-                } />
-                <Route path="/whatsapp" element={
-                  <Suspense fallback={<div className="min-h-[40vh] flex items-center justify-center bg-luxury-champagne"><div className="animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-luxury-gold" /></div>}>
-                    <WhatsAppLanding />
-                  </Suspense>
-                } />
-                <Route path="/blog" element={
-                  <Suspense fallback={<div className="min-h-[40vh] flex items-center justify-center bg-luxury-champagne"><div className="animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-luxury-gold" /></div>}>
-                    <BlogIndex />
-                  </Suspense>
-                } />
-                <Route path="/blog/:slug" element={
-                  <Suspense fallback={<div className="min-h-[40vh] flex items-center justify-center bg-luxury-champagne"><div className="animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-luxury-gold" /></div>}>
-                    <BlogPost />
-                  </Suspense>
-                } />
-                <Route path="/funnel-analytics" element={
-                  <Suspense fallback={<div className="min-h-[40vh] flex items-center justify-center bg-luxury-champagne"><div className="animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-luxury-gold" /></div>}>
-                    <FunnelAnalytics />
-                  </Suspense>
-                } />
-                <Route path="/dashboard" element={
-                  <Suspense fallback={<div className="min-h-[40vh] flex items-center justify-center bg-luxury-champagne"><div className="animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-luxury-gold" /></div>}>
-                    <Dashboard />
-                  </Suspense>
-                } />
-              </Routes>
-            </Layout>
-          } />
-        </Routes>
+          <TrackingBootstrap />
+          <MetaPixelPageView />
+          <FunnelTracker />
+          <Routes>
+            <Route
+              path="/affiliates"
+              element={
+                <Suspense fallback={<PageLoader />}>
+                  <AffiliatesPage />
+                </Suspense>
+              }
+            />
+            <Route
+              path="/affiliate"
+              element={
+                <Suspense fallback={<PageLoader />}>
+                  <AffiliatesPage />
+                </Suspense>
+              }
+            />
+            <Route
+              path="/admin"
+              element={
+                <Suspense fallback={<PageLoader />}>
+                  <Admin />
+                </Suspense>
+              }
+            />
+            <Route
+              path="/lp/:slug"
+              element={
+                <Suspense fallback={<PageLoader />}>
+                  <CampaignLanding />
+                </Suspense>
+              }
+            />
+            <Route
+              path="*"
+              element={
+                <Layout>
+                  <Routes>
+                    <Route
+                      path="/"
+                      element={
+                        <Suspense fallback={<PageLoader />}>
+                          <Home />
+                        </Suspense>
+                      }
+                    />
+                    <Route
+                      path="/pricing"
+                      element={
+                        <Suspense fallback={<PageLoader />}>
+                          <Pricing />
+                        </Suspense>
+                      }
+                    />
+                    <Route
+                      path="/solutions"
+                      element={
+                        <Suspense fallback={<PageLoader />}>
+                          <SolutionsIndex />
+                        </Suspense>
+                      }
+                    />
+                    <Route
+                      path="/about"
+                      element={
+                        <Suspense fallback={<PageLoader />}>
+                          <About />
+                        </Suspense>
+                      }
+                    />
+                    <Route
+                      path="/contact"
+                      element={
+                        <Suspense fallback={<PageLoader />}>
+                          <Contact />
+                        </Suspense>
+                      }
+                    />
+                    <Route
+                      path="/signup"
+                      element={
+                        <Suspense fallback={<PageLoader />}>
+                          <Signup />
+                        </Suspense>
+                      }
+                    />
+                    <Route
+                      path="/solutions/:slug"
+                      element={
+                        <Suspense fallback={<PageLoader />}>
+                          <ServicePage />
+                        </Suspense>
+                      }
+                    />
+                    <Route
+                      path="/booking"
+                      element={
+                        <Suspense fallback={<PageLoader />}>
+                          <BookingPage />
+                        </Suspense>
+                      }
+                    />
+                    <Route
+                      path="/free-audit"
+                      element={
+                        <Suspense fallback={<PageLoader />}>
+                          <LeadMagnetPage />
+                        </Suspense>
+                      }
+                    />
+                    <Route
+                      path="/thank-you"
+                      element={
+                        <Suspense fallback={<PageLoader />}>
+                          <ThankYouPage />
+                        </Suspense>
+                      }
+                    />
+                    <Route
+                      path="/whatsapp"
+                      element={
+                        <Suspense fallback={<PageLoader />}>
+                          <WhatsAppLanding />
+                        </Suspense>
+                      }
+                    />
+                    <Route
+                      path="/blog"
+                      element={
+                        <Suspense fallback={<PageLoader />}>
+                          <BlogIndex />
+                        </Suspense>
+                      }
+                    />
+                    <Route
+                      path="/blog/:slug"
+                      element={
+                        <Suspense fallback={<PageLoader />}>
+                          <BlogPost />
+                        </Suspense>
+                      }
+                    />
+                    <Route
+                      path="/funnel-analytics"
+                      element={
+                        <Suspense fallback={<PageLoader />}>
+                          <FunnelAnalytics />
+                        </Suspense>
+                      }
+                    />
+                    <Route
+                      path="/dashboard"
+                      element={
+                        <Suspense fallback={<PageLoader />}>
+                          <Dashboard />
+                        </Suspense>
+                      }
+                    />
+                    <Route
+                      path="/products/lagos-shortlet-control-kit"
+                      element={
+                        <Suspense fallback={<PageLoader />}>
+                          <LagosShortletControlKit />
+                        </Suspense>
+                      }
+                    />
+                  </Routes>
+                </Layout>
+              }
+            />
+          </Routes>
         </SmoothScroll>
       </Router>
     </ContentProvider>

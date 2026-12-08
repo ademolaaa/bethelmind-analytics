@@ -1,22 +1,23 @@
 export const colors = {
-  "luxury-midnight": "#050505", // Deepest Black for background
-  "luxury-charcoal": "#0F172A", // Rich Charcoal for cards/sections
-  "luxury-sapphire": "#4F46E5", // Electric Royal Blue/Purple Accent
-  "luxury-emerald": "#10B981", // Vibrant Emerald for success/growth
-  "luxury-burgundy": "#9F1239", // Deep Rose/Burgundy
-  "luxury-champagne": "#F8FAFC", // Pristine White/Off-White for primary text
-  "luxury-platinum": "#94A3B8", // Cool Grey for secondary text
-  "luxury-graphite": "#1E293B", // Lighter Charcoal for borders/elements
-  "luxury-gold": "#D4AF37", // Classic Gold for premium accents
-  "luxury-rose-gold": "#E11D48", // Vibrant Rose for highlights
-  "luxury-silver": "#CBD5E1", // Silver
-  "luxury-copper": "#F59E0B", // Amber/Copper
-  "luxury-ivory": "#F1F5F9", // Very light grey
+  "luxury-midnight": "#030712",
+  "luxury-charcoal": "#0A0F1D",
+  "luxury-sapphire": "#00F2FE",
+  "luxury-emerald": "#10B981",
+  "luxury-burgundy": "#9F1239",
+  "luxury-champagne": "#F8FAFC",
+  "luxury-platinum": "#94A3B8",
+  "luxury-graphite": "#111827",
+  "luxury-gold": "#F59E0B",
+  "luxury-rose-gold": "#FB7185",
+  "luxury-silver": "#CBD5E1",
+  "luxury-copper": "#D97706",
+  "luxury-ivory": "#F1F5F9",
 };
 
 export const fonts = {
-  heading: "'Playfair Display', serif",
-  body: "'Inter', sans-serif",
+  heading: "'Playfair Display', Georgia, serif",
+  body: "'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif",
+  mono: "'JetBrains Mono', ui-monospace, SFMono-Regular, monospace",
 };
 
 export const transitions = {
