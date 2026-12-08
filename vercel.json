@@ -22,6 +22,26 @@
       "destination": "/partner.html"
     },
     {
+      "source": "/thank-you",
+      "destination": "/thank-you.html"
+    },
+    {
+      "source": "/software-lagos",
+      "destination": "/software-lagos.html"
+    },
+    {
+      "source": "/food-lagos",
+      "destination": "/food-lagos.html"
+    },
+    {
+      "source": "/catfish-lagos",
+      "destination": "/catfish-lagos.html"
+    },
+    {
+      "source": "/academic-support",
+      "destination": "/academic-support.html"
+    },
+    {
       "source": "/api/redeem",
       "destination": "/api/redeem.js"
     },
@@ -40,6 +60,17 @@
     {
       "source": "/(.*)",
       "destination": "/index.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" }
+      ]
     }
   ]
 }

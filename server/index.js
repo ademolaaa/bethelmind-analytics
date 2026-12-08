@@ -1,17 +1,198 @@
 const express = require('express');
+const crypto = require('crypto');
 const cors = require('cors');
 const { scrapeJiji } = require('./jijiScraper');
 const WhatsAppBot = require('./whatsappBot');
 
-
 const app = express();
+app.disable('x-powered-by');
 const port = process.env.PORT || 3001;
 
 // Initialize WhatsApp Bot
 let whatsappBot = null;
 
-app.use(cors());
-app.use(express.json());
+const ALLOWED_ORIGINS = new Set([
+  'https://www.bethelmindanalytics.com',
+  'https://bethelmindanalytics.com'
+]);
+
+app.use(cors({
+  origin(origin, cb) {
+    if (!origin) return cb(null, true);
+    if (ALLOWED_ORIGINS.has(origin) || /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin)) {
+      return cb(null, true);
+    }
+    return cb(new Error('Not allowed by CORS'));
+  }
+}));
+app.use(express.json({ limit: '64kb' }));
+app.use((req, res, next) => {
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('X-Frame-Options', 'SAMEORIGIN');
+  res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+  next();
+});
+
+function requireAdminAuth(req, res, next) {
+  const configured = process.env.ADMIN_API_KEY;
+  if (!configured) {
+    return res.status(503).json({ error: 'Admin endpoint disabled: ADMIN_API_KEY not configured.' });
+  }
+  const provided = String(req.headers['x-admin-key'] || req.headers.authorization?.replace(/^Bearer\s+/i, '') || '');
+  const a = Buffer.from(configured);
+  const b = Buffer.from(provided);
+  if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) {
+    return res.status(401).json({ error: 'Unauthorized' });
+  }
+  return next();
+}
+
+app.use('/whatsapp', requireAdminAuth);
+app.use('/scrape', requireAdminAuth);
+app.use(['/api/report', '/api/sync-lead', '/api/sync-campaign', '/api/sync-market'], requireAdminAuth);
+
+const SOFTWARE_PACKAGES = {
+  'starter-turnkey': {
+    id: 'starter-turnkey',
+    title: 'Starter Turnkey Website + 24/7 WhatsApp Closer',
+    priceNGN: 80000
+  },
+  'full-custom-suite': {
+    id: 'full-custom-suite',
+    title: 'Custom .COM Domain + 3 Staff Emails + Sector Tool',
+    priceNGN: 150000
+  },
+  'pos-inventory': {
+    id: 'pos-inventory',
+    title: 'POS, Multi-Branch Stock & Anti-Theft Ledger',
+    priceNGN: 120000
+  }
+};
+
+const SOFTWARE_ADDONS = {
+  webhook: { id: 'webhook', title: 'Moniepoint / Paystack Live Webhook', priceNGN: 20000 },
+  domain: { id: 'domain', title: 'Custom .COM / .COM.NG Domain + SSL', priceNGN: 25000 },
+  training: { id: 'training', title: 'On-Site / Remote Lagos Staff Training', priceNGN: 15000 }
+};
+
+const orderRateMap = new Map();
+function checkOrderRateLimit(ip) {
+  const now = Date.now();
+  const windowMs = 10 * 60 * 1000;
+  const entry = orderRateMap.get(ip) || { count: 0, resetAt: now + windowMs };
+  if (now > entry.resetAt) {
+    entry.count = 0;
+    entry.resetAt = now + windowMs;
+  }
+  entry.count += 1;
+  orderRateMap.set(ip, entry);
+  if (orderRateMap.size > 500) {
+    orderRateMap.clear();
+  }
+  return entry.count <= 15;
+}
+
+function sanitizeText(val, maxLen = 120) {
+  return String(val || '')
+    .replace(/[<>]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, maxLen);
+}
+
+app.get('/api/health', (req, res) => {
+  res.json({ ok: true, service: 'Bethelmind Digital Solutions API', timestamp: new Date().toISOString() });
+});
+
+app.post('/api/software-order', (req, res) => {
+  const ip = req.headers['x-forwarded-for'] || req.socket.remoteAddress || 'unknown';
+  if (!checkOrderRateLimit(String(ip))) {
+    return res.status(429).json({ error: 'Too many deployment requests. Please wait a few minutes.' });
+  }
+
+  const body = req.body || {};
+  const pkg = SOFTWARE_PACKAGES[body.packageId];
+  if (!pkg) {
+    return res.status(400).json({ error: 'Invalid packageId selected.' });
+  }
+
+  const businessName = sanitizeText(body.businessName, 100);
+  if (!businessName || businessName.length < 2) {
+    return res.status(400).json({ error: 'Business name is required (min 2 characters).' });
+  }
+
+  const sector = sanitizeText(body.sector, 80) || 'General Commerce';
+  const location = sanitizeText(body.location, 80) || 'Lagos';
+  const clientWhatsApp = sanitizeText(body.clientWhatsApp, 24);
+  if (clientWhatsApp && !/^\+?[\d\s\-]{7,20}$/.test(clientWhatsApp)) {
+    return res.status(400).json({ error: 'Invalid WhatsApp phone number format.' });
+  }
+
+  const rawAddons = Array.isArray(body.addonIds) ? body.addonIds : [];
+  const uniqueAddons = [...new Set(rawAddons)].filter((id) => Boolean(SOFTWARE_ADDONS[id]));
+  const addons = uniqueAddons.map((id) => SOFTWARE_ADDONS[id]);
+
+  const totalNGN = pkg.priceNGN + addons.reduce((sum, a) => sum + a.priceNGN, 0);
+  const deposit50NGN = Math.round(totalNGN * 0.5);
+  const balance50NGN = totalNGN - deposit50NGN;
+
+  const rawSlug = sanitizeText(body.targetSlug || businessName, 60)
+    .toLowerCase()
+    .replace(/\.(com|ng|com\.ng)$/i, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '') || 'client-preview';
+
+  const projectRef = `BM-SW-${Math.floor(100000 + Math.random() * 899999)}`;
+  const deploymentMode = sanitizeText(body.deploymentMode, 80) || '48h Turnkey Hosted & Managed Handover';
+
+  const manifest = {
+    projectRef,
+    provider: 'Bethelmind Digital Solutions (CAC Reg: 9912717)',
+    businessName,
+    sector,
+    location,
+    clientWhatsApp: clientWhatsApp || 'Not provided',
+    package: pkg.title,
+    addons: addons.map((a) => a.title),
+    totalNGN,
+    deposit50NGN,
+    balance50NGN,
+    deploymentMode,
+    stagingPreviewUrl: `https://www.bethelmindanalytics.com/preview/${rawSlug}`,
+    settlement: {
+      bank: 'Moniepoint Microfinance Bank',
+      accountNumber: '6805375225',
+      accountName: 'Bethelmind Digital Solutions',
+      narration: projectRef
+    },
+    handoverChecklist: [
+      '1. Scope & Project Ref locked in Bethelmind Deployment Queue',
+      '2. 48-Hour Staging Preview deployed for phone testing',
+      '3. Moniepoint / Paystack webhook & custom domain DNS verified',
+      '4. Admin credentials, source/hosting handover & staff onboarding completed'
+    ],
+    createdAt: new Date().toISOString()
+  };
+
+  const waMsg =
+    `Hello Bethelmind Digital Solutions, I want to lock my 48-hour build & deployment:\n\n` +
+    `• Project Ref: ${manifest.projectRef}\n` +
+    `• Business: ${manifest.businessName} (${manifest.sector})\n` +
+    `• Location: ${manifest.location}\n` +
+    `• Client WhatsApp: ${manifest.clientWhatsApp}\n` +
+    `• Package: ${manifest.package}\n` +
+    `• Add-ons: ${manifest.addons.length ? manifest.addons.join(', ') : 'None'}\n` +
+    `• Staging URL: ${manifest.stagingPreviewUrl}\n` +
+    `• Deployment Mode: ${manifest.deploymentMode}\n` +
+    `• Total: ₦${totalNGN.toLocaleString('en-NG')} (50% Deposit: ₦${deposit50NGN.toLocaleString('en-NG')})\n` +
+    `• Settlement: Moniepoint 6805375225`;
+
+  return res.status(201).json({
+    ok: true,
+    manifest,
+    whatsappDispatchUrl: `https://wa.me/2348022791227?text=${encodeURIComponent(waMsg)}`
+  });
+});
 
 
 app.get('/', (req, res) => {
@@ -122,14 +303,19 @@ app.post('/whatsapp/leads', (req, res) => {
   }
 });
 
-// Update lead
+// Update lead (allowlisted fields only to prevent mass assignment)
 app.put('/whatsapp/leads/:id', (req, res) => {
   if (!whatsappBot) {
     return res.status(400).json({ error: 'WhatsApp bot is not running' });
   }
   
   const { id } = req.params;
-  const updates = req.body;
+  const body = req.body || {};
+  const updates = {};
+  if (typeof body.name === 'string') updates.name = sanitizeText(body.name, 100);
+  if (typeof body.phone === 'string') updates.phone = sanitizeText(body.phone, 24);
+  if (typeof body.stage === 'string') updates.stage = sanitizeText(body.stage, 40);
+  if (Array.isArray(body.responses)) updates.responses = body.responses.slice(0, 50);
   
   try {
     const updated = whatsappBot.updateLead(id, updates);
