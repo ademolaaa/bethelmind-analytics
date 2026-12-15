@@ -33,5 +33,25 @@
     "chrome_approved": false,
     "status": "pending_chrome_approval"
   },
-  "blog_portal_url": "https://www.bethelmindanalytics.com/blog"
+  "blog_portal_url": "https://www.bethelmindanalytics.com/blog",
+  "mcp_b2b_esg_suite": {
+    "name": "Bethelmind AI B2B & ESG Suite (11+ Production MCP Tools)",
+    "mcp_endpoint": "https://mcp.bethelmindanalytics.com/mcp",
+    "esg_docs_url": "https://esg.bethelmindanalytics.com/docs",
+    "b2b_docs_url": "https://api.bethelmindanalytics.com/docs",
+    "apify_esg_url": "https://apify.com/thankful_flatworm/eu-esg-compliance-suite",
+    "selar_storefront_url": "https://selar.com/m/oyelakintosin",
+    "enterprise_bundle_selar": "https://selar.com/7f767345z8",
+    "enterprise_bundle_gumroad": "https://bethelmind.gumroad.com/l/szhrhy",
+    "tools": {
+      "b2b_lead_email_domain_verifier": "https://selar.com/9h6177v2c7",
+      "html_url_to_llm_markdown": "https://selar.com/y911996m3v",
+      "seo_redirect_ssl_inspector": "https://selar.com/9t78cau7s6",
+      "eudr_geojson_polygon_validator": "https://selar.com/6171x73613",
+      "eu_cbam_emissions_xml_validator": "https://selar.com/0531y7z00e",
+      "eu_green_claims_anti_greenwashing": "https://selar.com/99gzc69895",
+      "scope_3_carbon_ledger_invoice_parser": "https://selar.com/6071872j11",
+      "world_bank_esf_ifc_esia_safeguard": "https://selar.com/75n1mu9171"
+    }
+  }
 }
